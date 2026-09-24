@@ -1,0 +1,90 @@
+go_term	prevalence_percent_id0.3	prevalence_percent_id0.5	category
+membrane	24.098995601654302	23.842046442319635	Viral structure
+host cell nucleus	18.12512308803256	19.27852974046939	Host cell localization
+DNA binding	9.052714501411408	9.561654041971936	Binding & molecular interaction
+host cell cytoplasm	9.072408586621151	9.307090525270086	Host cell localization
+viral envelope	6.715683056522025	6.8918415497330185	Viral structure
+symbiont entry into host cell	5.868837392503119	6.270954923630945	Entry, assembly & release
+virion membrane	5.895096172782774	6.140568732149509	Viral structure
+ATP binding	5.49464977351802	5.848752017881535	Binding & molecular interaction
+zinc ion binding	5.2648854460710295	5.401713647088042	Binding & molecular interaction
+RNA binding	5.074509289043524	5.209238792996399	Binding & molecular interaction
+DNA replication	4.529639598240662	4.898795479945362	Genome processing & enzymatic activity
+structural molecule activity	4.5033808179610055	4.855333416118217	Viral structure
+DNA-templated transcription	4.5033808179610055	4.71252949211474	Gene expression & regulation
+viral capsid	4.122628503905994	4.371041847758599	Viral structure
+virion component	4.030722772927198	4.091642866012666	Viral structure
+virion attachment to host cell	3.5449353377535617	3.8122438842667328	Entry, assembly & release
+host cell	3.5121118624039918	3.750155221656525	Host cell localization
+viral tegument	3.6171469835226158	3.6570222277412143	Viral structure
+host cell plasma membrane	3.485853082124335	3.545262635042841	Host cell localization
+host cell Golgi apparatus	3.164183023698549	3.334161182168136	Host cell localization
+symbiont-mediated suppression of host type I interferon-mediated signaling pathway	3.308606315236657	3.327952315907115	Immune modulation
+symbiont-mediated suppression of host innate immune response	3.0919713779294953	3.1354774618154724	Immune modulation
+metal ion binding	3.0591479025799253	3.1292685955544517	Binding & molecular interaction
+host cell membrane	3.137924243418893	3.1168508630324103	Host cell localization
+proteolysis	2.619313332895687	2.8684962125915807	Genome processing & enzymatic activity
+hydrolase activity	2.323902054749557	2.483546504408295	Genome processing & enzymatic activity
+viral penetration into host nucleus	2.225431628700847	2.4028312430150254	Entry, assembly & release
+RNA-directed RNA polymerase activity	2.087573032232653	2.3221159816217556	Genome processing & enzymatic activity
+DNA-binding transcription factor activity	2.100702422372481	2.2600273190115487	Gene expression & regulation
+nucleotide binding	2.015361386463599	2.2351918539674656	Binding & molecular interaction
+regulation of DNA-templated transcription	2.2451257139105887	2.222774121445424	Gene expression & regulation
+viral nucleocapsid	1.9234556554848028	1.9682106047435737	Viral structure
+viral DNA genome replication	1.6280443773386726	1.893704209611325	Genome processing & enzymatic activity
+symbiont-mediated perturbation of host ubiquitin-like protein modification	1.8578087047856628	1.8750776108282625	Immune modulation
+endonuclease activity	1.7659029738068668	1.8378244132621384	Genome processing & enzymatic activity
+host cell endoplasmic reticulum membrane	1.6411737674785005	1.7695268843909102	Host cell localization
+host cell Golgi membrane	1.6477384625484144	1.7384825530858066	Host cell localization
+RNA helicase activity	1.5886562069191885	1.7198559543027445	Genome processing & enzymatic activity
+fusion of virus membrane with host plasma membrane	1.6017855970590165	1.6888116229976409	Entry, assembly & release
+host cell endosome	1.3654565745421126	1.5708431640382468	Host cell localization
+viral RNA genome replication	1.4114094400315105	1.5460076989941638	Genome processing & enzymatic activity
+T=1 icosahedral viral capsid	1.4179741351014246	1.4839190363839563	Viral structure
+helicase activity	1.3063743189128865	1.4528747050788526	Genome processing & enzymatic activity
+viral process	1.4507976104509945	1.4342481062957904	Entry, assembly & release
+viral genome replication	1.4179741351014246	1.421830373773749	Genome processing & enzymatic activity
+symbiont-mediated perturbation of host apoptosis	1.4573623055209086	1.3783683099466038	Immune modulation
+symbiont-mediated perturbation of host cell cycle G1/S transition checkpoint	1.2210332830040045	1.2976530485533342	Host cell localization
+endocytosis involved in viral entry into host cell	1.1488216372349505	1.2479821184651683	Entry, assembly & release
+cysteine-type endopeptidase activity	1.1685157224446925	1.2107289208990437	Genome processing & enzymatic activity
+microtubule-dependent intracellular transport of viral material towards nucleus	0.9650101752773584	1.1610579908108778	Entry, assembly & release
+ATP hydrolysis activity	0.9912689555570144	1.1300136595057744	Genome processing & enzymatic activity
+regulation of DNA replication	1.0109630407667565	1.1238047932447535	Gene expression & regulation
+viral translational frameshifting	1.1159981618853805	1.1051781944616912	Gene expression & regulation
+fusion of virus membrane with host endosome membrane	0.9190573097879604	1.0368806655904632	Entry, assembly & release
+host cell nucleolus	1.0109630407667565	0.9996274680243387	Host cell localization
+ribonucleoprotein complex	0.9584454802074445	0.968583136719235	Viral structure
+extracellular region	0.9715748703472724	0.9623742704582143	Host cell localization
+nucleotidyltransferase activity	0.9256220048578744	0.9251210728920899	Genome processing & enzymatic activity
+protein domain specific binding	0.8796691393684765	0.9251210728920899	Binding & molecular interaction
+monoatomic ion transmembrane transport	0.8862338344383904	0.9189122066310692	Entry, assembly & release
+symbiont-mediated suppression of host gene expression	0.8337162738790782	0.8940767415869861	Host cell localization
+identical protein binding	0.8140221886693363	0.8940767415869861	Binding & molecular interaction
+channel activity	0.8402809689489923	0.8754501428039241	Entry, assembly & release
+serine-type endopeptidase activity	0.7352458478303683	0.850614677759841	Genome processing & enzymatic activity
+viral DNA genome packaging	0.7418105429002824	0.7636905501055508	Entry, assembly & release
+chromosome organization	0.7221164576905402	0.7636905501055508	Entry, assembly & release
+extracellular space	0.8008927985295082	0.75748168384453	Host cell localization
+structural constituent of virion	0.7680693231799384	0.732646218800447	Viral structure
+viral release from host cell	0.6236460316418302	0.7264373525394263	Entry, assembly & release
+host cell endosome membrane	0.6630342020613142	0.6953930212343226	Host cell localization
+mRNA 5'-cap (guanine-N7-)-methyltransferase activity	0.6236460316418302	0.6891841549733019	Genome processing & enzymatic activity
+immune response	0.6761635922011422	0.6705575561902396	Immune modulation
+viral capsid assembly	0.6630342020613142	0.6581398236681981	Entry, assembly & release
+DNA helicase activity	0.5776931661524323	0.6581398236681981	Genome processing & enzymatic activity
+host cell perinuclear region of cytoplasm	0.6302107267117443	0.6519309574071774	Host cell localization
+symbiont-mediated activation of host autophagy	0.5645637760126042	0.6208866261020738	Immune modulation
+viral protein processing	0.5842578612223462	0.6084688935800323	Genome processing & enzymatic activity
+host cell cytoplasmic vesicle membrane	0.5448696908028622	0.6084688935800323	Host cell localization
+DNA-directed DNA polymerase activity	0.5317403006630342	0.6022600273190116	Genome processing & enzymatic activity
+cysteine-type peptidase activity	0.5579990809426902	0.5836334285359494	Genome processing & enzymatic activity
+DNA-directed RNA polymerase activity	0.5579990809426902	0.5836334285359494	Genome processing & enzymatic activity
+ribonucleoside triphosphate phosphatase activity	0.5448696908028622	0.5836334285359494	Genome processing & enzymatic activity
+symbiont-mediated suppression of host apoptosis	0.6105166415020022	0.5712156960139079	Immune modulation
+dUTP diphosphatase activity	0.5579990809426902	0.5587979634918664	Genome processing & enzymatic activity
+helical viral capsid	0.5645637760126042	0.5463802309698249	Viral structure
+protein serine/threonine kinase activity	0.5645637760126042	0.5463802309698249	Genome processing & enzymatic activity
+symbiont-mediated suppression of host cytoplasmic pattern recognition receptor signaling pathway via inhibition of IRF3 activity	0.5186109105232062	0.5339624984477834	Immune modulation
+virion assembly	0.5514343858727763	0.5277536321867627	Entry, assembly & release
+plasma membrane	0.5514343858727763	0.521544765925742	Host cell localization

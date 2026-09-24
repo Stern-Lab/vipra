@@ -1,0 +1,194 @@
+Held-out target fraction: 10%
+Held-out family: Coronaviridae
+Special held-out clusters: 16
+Family-held-out clusters: 217
+Final held-out clusters: 1012 (10.00%)
+Train clusters: 9104 (90.00%)
+
+Held-out family distribution:
+virus_lca_family
+Orthoherpesviridae    302
+Coronaviridae         217
+Poxviridae            130
+Adenoviridae           62
+Papillomaviridae       54
+Retroviridae           30
+Paramyxoviridae        23
+Iridoviridae           21
+Parvoviridae           19
+Polyomaviridae         18
+Name: count, dtype: int64
+
+Target fold size: 1805.6
+MAX_GROUP_SIZE: 1354
+UNKNOWN_CHUNK_SIZE: 10
+Splitting oversized family Orthoherpesviridae by genus: 3047 rows -> 17 genera
+Splitting oversized family Poxviridae by genus: 1476 rows -> 16 genera
+
+Total groups: 102
+UNKNOWN clusters: 82
+Clusters inside split oversized families: 4523
+
+Largest optimization groups:
+Papillomaviridae: size=765, source_family=Papillomaviridae, is_unknown=False, is_split_family=False
+Adenoviridae: size=703, source_family=Adenoviridae, is_unknown=False, is_split_family=False
+Orthoherpesviridae__Cytomegalovirus: size=465, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Orthoherpesviridae__Varicellovirus: size=452, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Poxviridae__Avipoxvirus: size=308, source_family=Poxviridae, is_unknown=False, is_split_family=True
+Alloherpesviridae: size=302, source_family=Alloherpesviridae, is_unknown=False, is_split_family=False
+Retroviridae: size=299, source_family=Retroviridae, is_unknown=False, is_split_family=False
+Orthoherpesviridae__Rhadinovirus: size=294, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Orthoherpesviridae__Simplexvirus: size=249, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Iridoviridae: size=241, source_family=Iridoviridae, is_unknown=False, is_split_family=False
+Polyomaviridae: size=236, source_family=Polyomaviridae, is_unknown=False, is_split_family=False
+Paramyxoviridae: size=216, source_family=Paramyxoviridae, is_unknown=False, is_split_family=False
+Poxviridae__unknown_genus: size=210, source_family=Poxviridae, is_unknown=False, is_split_family=True
+Poxviridae__Orthopoxvirus: size=189, source_family=Poxviridae, is_unknown=False, is_split_family=True
+Orthoherpesviridae__Mardivirus: size=181, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Optimizing: 100%|██████████| 20/20 [00:04<00:00,  4.88it/s]
+
+Best score: 205.8727174005557
+
+Fold sizes:
+cv_fold
+0    1775
+1    1801
+2    1837
+3    1778
+4    1837
+Name: count, dtype: int64
+
+Proportions:
+cv_fold
+0    0.196611
+1    0.199490
+2    0.203478
+3    0.196943
+4    0.203478
+Name: count, dtype: float64
+
+UNKNOWN distribution:
+cv_fold
+0    0.243902
+1    0.243902
+2    0.121951
+3    0.146341
+4    0.243902
+Name: proportion, dtype: float64
+
+Family-by-fold top counts:
+virus_lca_family
+Orthoherpesviridae    3047
+Poxviridae            1476
+Papillomaviridae       765
+Adenoviridae           703
+Alloherpesviridae      302
+Retroviridae           299
+Iridoviridae           241
+Polyomaviridae         236
+Paramyxoviridae        216
+Rhabdoviridae          175
+dtype: int64
+
+Source family by fold:
+virus_lca_family
+Orthoherpesviridae    3047
+Poxviridae            1476
+Papillomaviridae       765
+Adenoviridae           703
+Alloherpesviridae      302
+Retroviridae           299
+Iridoviridae           241
+Polyomaviridae         236
+Paramyxoviridae        216
+Rhabdoviridae          175
+Parvoviridae           153
+Sedoreoviridae         130
+Anelloviridae          126
+Orthomyxoviridae       118
+Arteriviridae           96
+dtype: int64
+
+Largest source families across folds:
+cv_fold               0    1    2    3    4
+virus_lca_family                           
+Orthoherpesviridae  434  317  810  843  643
+Poxviridae          235   64  437  265  475
+Papillomaviridae    765    0    0    0    0
+Adenoviridae          0  703    0    0    0
+Alloherpesviridae     0    0    0    0  302
+Retroviridae          0    0  299    0    0
+Iridoviridae          0  241    0    0    0
+Polyomaviridae        0    0    0  236    0
+Paramyxoviridae       0  216    0    0    0
+Rhabdoviridae       175    0    0    0    0
+
+Top keyword prevalence by fold:
+
+Fold 0:
+Host nucleus              898
+DNA-binding               653
+Host-virus interaction    645
+Early protein             624
+Virion                    608
+Membrane                  563
+Host cytoplasm            548
+Phosphoprotein            534
+Transmembrane             441
+Transmembrane helix       440
+Name: count, dtype: int64
+
+Fold 1:
+Membrane                      706
+Virion                        662
+Transmembrane                 654
+Transmembrane helix           654
+Host nucleus                  551
+Host-virus interaction        518
+Late protein                  307
+Virus entry into host cell    297
+Phosphoprotein                285
+Host cytoplasm                270
+Name: count, dtype: int64
+
+Fold 2:
+Virion                    828
+Membrane                  788
+Transmembrane helix       678
+Transmembrane             678
+Host nucleus              446
+Host-virus interaction    393
+Host membrane             332
+Host cytoplasm            299
+Phosphoprotein            271
+Hydrolase                 248
+Name: count, dtype: int64
+
+Fold 3:
+Virion                    824
+Membrane                  750
+Host nucleus              690
+Transmembrane helix       596
+Transmembrane             596
+Host membrane             359
+Host-virus interaction    330
+Host cytoplasm            310
+Phosphoprotein            293
+Hydrolase                 281
+Name: count, dtype: int64
+
+Fold 4:
+Membrane                  731
+Transmembrane             665
+Transmembrane helix       664
+Virion                    609
+Host nucleus              461
+Host-virus interaction    299
+Host cytoplasm            275
+Hydrolase                 236
+Host membrane             221
+Metal-binding             215
+Name: count, dtype: int64
+
+Saved: ANALYSIS_ROOT/mmseqs/unsliced/cov0_id0.5_cov0.7/vertebrate_cluster_summary_family_split_coronaviridae_heldout.tsv.gz
+

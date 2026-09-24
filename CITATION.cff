@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use ViPRA, please cite the associated manuscript and this repository."
+title: "ViPRA: viral protein representation analysis for vertebrate-virus protein function prediction"
+authors:
+  - family-names: "Jacobi"
+    given-names: "Bar"
+  - family-names: "Singh"
+    given-names: "Ritambhara"
+  - family-names: "Stern"
+    given-names: "Adi"
+repository-code: "https://github.com/REPLACE_WITH_OWNER/REPLACE_WITH_REPO"
+doi: "10.5281/zenodo.REPLACE"
+date-released: "2026-REPLACE"
+license: "REPLACE_WITH_LICENSE"

@@ -1,0 +1,193 @@
+Held-out target fraction: 10%
+Held-out family: Coronaviridae
+Special held-out clusters: 16
+Family-held-out clusters: 198
+Final held-out clusters: 942 (10.00%)
+Train clusters: 8476 (90.00%)
+
+Held-out family distribution:
+virus_lca_family
+Orthoherpesviridae    236
+Coronaviridae         198
+Poxviridae            124
+Adenoviridae           62
+Papillomaviridae       60
+Alloherpesviridae      31
+Polyomaviridae         25
+Retroviridae           24
+Iridoviridae           23
+Paramyxoviridae        20
+Name: count, dtype: int64
+
+Target fold size: 1680.6
+MAX_GROUP_SIZE: 1260
+UNKNOWN_CHUNK_SIZE: 10
+Splitting oversized family Orthoherpesviridae by genus: 2873 rows -> 17 genera
+Splitting oversized family Poxviridae by genus: 1394 rows -> 16 genera
+
+Total groups: 103
+UNKNOWN clusters: 94
+Clusters inside split oversized families: 4267
+
+Largest optimization groups:
+Papillomaviridae: size=656, source_family=Papillomaviridae, is_unknown=False, is_split_family=False
+Adenoviridae: size=646, source_family=Adenoviridae, is_unknown=False, is_split_family=False
+Orthoherpesviridae__Cytomegalovirus: size=444, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Orthoherpesviridae__Varicellovirus: size=382, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Retroviridae: size=297, source_family=Retroviridae, is_unknown=False, is_split_family=False
+Poxviridae__Avipoxvirus: size=288, source_family=Poxviridae, is_unknown=False, is_split_family=True
+Alloherpesviridae: size=276, source_family=Alloherpesviridae, is_unknown=False, is_split_family=False
+Orthoherpesviridae__Rhadinovirus: size=276, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Poxviridae__unknown_genus: size=243, source_family=Poxviridae, is_unknown=False, is_split_family=True
+Iridoviridae: size=236, source_family=Iridoviridae, is_unknown=False, is_split_family=False
+Orthoherpesviridae__Simplexvirus: size=230, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+Paramyxoviridae: size=201, source_family=Paramyxoviridae, is_unknown=False, is_split_family=False
+Polyomaviridae: size=199, source_family=Polyomaviridae, is_unknown=False, is_split_family=False
+Poxviridae__Orthopoxvirus: size=174, source_family=Poxviridae, is_unknown=False, is_split_family=True
+Orthoherpesviridae__Mardivirus: size=163, source_family=Orthoherpesviridae, is_unknown=False, is_split_family=True
+
+
+Best score: 176.44273143301126
+
+Fold sizes:
+cv_fold
+0    1698
+1    1737
+2    1699
+3    1586
+4    1683
+Name: count, dtype: int64
+
+Proportions:
+cv_fold
+0    0.202071
+1    0.206712
+2    0.202190
+3    0.188742
+4    0.200286
+Name: count, dtype: float64
+
+UNKNOWN distribution:
+cv_fold
+0    0.212766
+1    0.212766
+2    0.212766
+3    0.148936
+4    0.212766
+Name: proportion, dtype: float64
+
+Family-by-fold top counts:
+virus_lca_family
+Orthoherpesviridae    2873
+Poxviridae            1394
+Papillomaviridae       656
+Adenoviridae           646
+Retroviridae           297
+Alloherpesviridae      276
+Iridoviridae           236
+Paramyxoviridae        201
+Polyomaviridae         199
+Rhabdoviridae          161
+dtype: int64
+
+Source family by fold:
+virus_lca_family
+Orthoherpesviridae    2873
+Poxviridae            1394
+Papillomaviridae       656
+Adenoviridae           646
+Retroviridae           297
+Alloherpesviridae      276
+Iridoviridae           236
+Paramyxoviridae        201
+Polyomaviridae         199
+Rhabdoviridae          161
+Parvoviridae           142
+Sedoreoviridae         123
+Anelloviridae          115
+Orthomyxoviridae       109
+Arteriviridae           97
+dtype: int64
+
+Largest source families across folds:
+cv_fold               0    1    2    3    4
+virus_lca_family                           
+Orthoherpesviridae  360  435  775  772  531
+Poxviridae           55  417  261  288  373
+Papillomaviridae    656    0    0    0    0
+Adenoviridae          0  646    0    0    0
+Retroviridae          0    0    0    0  297
+Alloherpesviridae     0    0    0    0  276
+Iridoviridae        236    0    0    0    0
+Paramyxoviridae       0    0    0  201    0
+Polyomaviridae        0    0  199    0    0
+Rhabdoviridae         0    0  161    0    0
+
+Top keyword prevalence by fold:
+
+Fold 0:
+Host nucleus              746
+DNA-binding               561
+Host-virus interaction    528
+Early protein             512
+Membrane                  510
+Virion                    476
+Transmembrane             462
+Transmembrane helix       462
+Host cytoplasm            408
+Metal-binding             396
+Name: count, dtype: int64
+
+Fold 1:
+Membrane                  682
+Virion                    652
+Transmembrane             618
+Transmembrane helix       618
+Host nucleus              548
+Host-virus interaction    413
+Late protein              343
+Early protein             331
+Phosphoprotein            301
+Host cytoplasm            287
+Name: count, dtype: int64
+
+Fold 2:
+Membrane                  852
+Transmembrane helix       706
+Transmembrane             706
+Virion                    675
+Host nucleus              510
+Host-virus interaction    331
+Host membrane             326
+Host cytoplasm            275
+Capsid protein            227
+Hydrolase                 223
+Name: count, dtype: int64
+
+Fold 3:
+Virion                    761
+Membrane                  594
+Transmembrane             491
+Transmembrane helix       490
+Host nucleus              470
+Host-virus interaction    342
+Host membrane             306
+Host cytoplasm            304
+Hydrolase                 292
+Capsid protein            257
+Name: count, dtype: int64
+
+Fold 4:
+Membrane                  763
+Virion                    665
+Transmembrane             658
+Transmembrane helix       657
+Host nucleus              458
+Host-virus interaction    381
+Host cytoplasm            308
+Host membrane             262
+Phosphoprotein            249
+Metal-binding             246
+Name: count, dtype: int64
+
+Saved: ANALYSIS_ROOT/mmseqs/unsliced/cov0_id0.3_cov0.7/vertebrate_cluster_summary_family_split_coronaviridae_heldout.tsv.gz

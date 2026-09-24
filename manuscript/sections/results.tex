@@ -1,0 +1,129 @@
+\subsection*{A homology-aware benchmark separates viral annotation from close-homology transfer}
+We first built a benchmark for the annotation regime that motivated the study: a viral protein lacks a close annotated relative, but may still belong to a broader evolutionary neighborhood represented in current databases. The resource was constructed in three layers. The complete sequence resource contained 671,023 proteins from UniProtKB viral reference proteomes, supplemented by 12,195,770 UniParc viral sequences that contributed homologous sequence depth for alignment-based representations. The supervised cluster resources were then defined by clustering the UniProtKB proteins independently at 30\% and 50\% sequence identity with 70\% bidirectional coverage, aggregating UniProt GO annotations across cluster members, and retaining GO terms present in more than 0.5\% of labeled clusters at both resolutions. The 30\% resource provides a coarser view in which more remote homologues are merged into shared clusters, whereas the 50\% resource preserves finer distinctions among related proteins and was used for the final ViPRA configuration. Paired representation comparisons were restricted to vertebrate-associated clusters that carried at least one retained GO label and had complete representation coverage across the evaluated feature types, yielding 7,898 clusters at 30\% identity and 8,487 clusters at 50\% identity (Figure~\ref{fig:benchmark}; Supplementary Table S3). The supervised benchmark therefore evaluates an annotation-bearing subset of viral protein space; clusters without retained GO annotations are outside the performance denominator and are better viewed as targets for later hypothesis generation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{\narfig{thesis_figures/benchmark_cluster_label_distribution.pdf}}
+\caption{Benchmark resource and 89-term multilabel prediction task. A) Numbers of clusters and represented sequences by biological category at 30\% and 50\% sequence identity. B) Retained GO labels per cluster in the 50\% identity resource. C) Representative retained GO terms within manually curated biological categories. Categories summarize biological themes for interpretation and do not replace the formal GO domains.}
+\label{fig:benchmark}
+\end{figure}
+
+The fold assignment then separated close annotated relatives before evaluation. A member-aware MMseqs2 search connected clusters at 30\% identity and 50\% bidirectional coverage, and all clusters in the same connected component were assigned to the same fold. Thus, the split excludes close relatives under this operational definition, including partial relationships captured by the leakage-control search. It does not remove all evolutionary relatedness. More remote sequence, profile, structural or biochemical relationships may remain, and recovering signal from those relationships is the intended scientific problem rather than a confound.
+
+\subsection*{ESM2 representations contain functional structure before supervised training}
+Having defined the benchmark, we asked whether functional organization was already visible in a pretrained representation space before any supervised classifier was fitted. In the 50\% identity resource, a PC1--PC2 visualization of standardized ESM2 embeddings showed clear qualitative differences among biological functions (Figure~\ref{fig:embedding}). PC1 and PC2 explained 15.1\% and 4.5\% of variance, respectively. Capsid proteins formed a compact group, RNA-directed RNA polymerases occupied a restricted band with some dispersed points, and proteins associated with perturbation of host ubiquitin-like modification were distributed across several regions. Compactness was calculated in the PCA space retaining at least 90\% variance, where all 89 GO terms were significantly more compact than size-matched random cluster sets at both clustering resolutions ($q \leq 0.002$). Thus, ESM2 representations already contain detectable functional organization before supervised model fitting.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{\narfig{pca_review/figure2_direct_pca_landscape.pdf}}
+\caption{Functional structure in the ESM2 representation landscape for 50\% identity viral protein clusters. The PC1--PC2 visualization highlights three GO labels with contrasting biological roles: \goterm{T=1 icosahedral viral capsid}, \goterm{RNA-directed RNA polymerase activity}, and \goterm{symbiont-mediated perturbation of host ubiquitin-like protein modification}. Colored points carry the indicated GO annotation and are overlaid on the same gray background of other annotated clusters in each panel.}
+\label{fig:embedding}
+\end{figure}
+
+\subsection*{Viral functions remain predictable beyond close annotated relatives, but unevenly}
+We next tested whether this representation-space structure translated into held-out GO prediction. The strongest ESM2--OpenFold MLP reached average-precision values spanning 0.53--0.76 across the two benchmark resolutions, indicating that useful annotation signal remains after close annotated relatives are excluded by the homology-aware split. The signal, however, was strongly function dependent. On the 50\% identity benchmark, genome processing and enzymatic activity, gene expression and regulation, and viral structure were recovered most reliably, whereas host cell localization and immune modulation were substantially harder (Figure~\ref{fig:category_pr}). The benchmark therefore measures not only which representation performs best, but also which parts of viral biology are currently recoverable from available representation and annotation space.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\narfig{main_benchmark/category_mean_pr_roc_curves.pdf}}
+\caption{Function-specific performance of the selected ESM2--OpenFold MLP on held-out protein clusters from the 50\% identity homology-aware split. A) Category-level precision--recall curves, shown as mean $\pm$ SD across seed--fold evaluations. B) Category-level support-weighted AP, summarized across seeds. C) Distribution of seed-averaged AP for individual GO terms within each biological category.}
+\label{fig:category_pr}
+\end{figure}
+
+ProtT5 reproduced the broad category-level hierarchy despite lower performance across all seven categories (Supplementary Figure S2), indicating that the pattern is not unique to ESM2. At the same time, the lower AP for host-facing categories should not be interpreted as evidence that these functions are intrinsically unpredictable. These categories combine heterogeneous mechanisms with uneven annotation and database sampling, so performance reflects both viral biology and the current annotation record.
+
+\subsection*{Learned representations outperform matched homology transfer}
+The central benchmark question was whether the learned representations added value beyond annotation transfer from eligible training proteins. We therefore compared representation-based prediction with BLASTP and HHsearch under the same folds and label set. BLASTP transferred annotations from sequence matches among eligible training-fold representatives, whereas HHsearch transferred annotations from profile-profile matches; test-fold clusters and other held-out clusters could not serve as annotation sources. On the 50\% identity benchmark, all learned representations exceeded both homology methods overall. ESM2--OpenFold achieved macro AP 0.756 (95\% bootstrap CI, 0.745--0.764), compared with 0.677 for HHsearch (0.667--0.690) and 0.673 for BLASTP (0.664--0.687) (Figure~\ref{fig:homology}). The HHsearch--BLASTP difference was small and uncertain (0.004 AP; 95\% CI, $-0.0004$--0.0071), whereas ESM2--OpenFold exceeded HHsearch by 0.079 AP (95\% CI, 0.066--0.086), an 11.7\% relative improvement. A paired cluster-level randomization test supported the OpenFold advantage over both homology baselines after Holm correction ($P=0.0004$ for each).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{\narfig{thesis_figures/figure3_benchmark.pdf}}
+\caption{Learned protein representations compared with homology-based annotation transfer across the 8,487-cluster 50\% identity benchmark. A) Overall macro AP, calculated as the unweighted mean across all 89 GO terms. B) Category-level macro AP for the strongest homology method and strongest learned representation in each category. Error bars show 95\% percentile confidence intervals from 1,000 paired bootstrap resamples of held-out clusters within folds. ESMFold and OpenFold denote ESM2 concatenated with the respective additional representation.}
+\label{fig:homology}
+\end{figure}
+
+The representation advantage was not uniform. The largest category-level gains over the strongest homology method occurred for immune modulation (0.245 AP; 59.1\% relative improvement), binding and molecular interaction (0.125 AP; 17.1\%), and host cell localization (0.087 AP; 15.5\%). Gene expression and regulation was effectively unchanged ($-0.005$ AP; $-0.6\%$ relative difference; 95\% CI, $-0.026$--0.023). Thus, the main contribution is not that learned representations always dominate homology transfer, but that they recover additional signal in specific functional regimes while still sharing the limits imposed by annotation and evolutionary context.
+
+\subsection*{Annotation support and representation-space coherence are associated with functional predictability}
+The uneven category performance suggested that predictability depends on more than model choice. We examined three GO-term-level factors: positive-label support, ESM2 representation compactness, and sequence diversity measured from HHsearch profile distances. In ordinary least-squares diagnostics, support alone explained 43.4\% of AP variation across GO terms. Adding broad biological category increased in-sample explained variation to 55.8\%. Adding representation compactness increased it to 73.1\%, while sequence diversity produced a smaller further increase to 74.5\% (Figure~\ref{fig:support}). These are in-sample explanatory summaries, not cross-validated predictive estimates. Greater sequence diversity was associated with lower predictability, and immune-modulation terms showed the highest mean diversity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{\narfig{thesis_figures/figure5_support_diversity.pdf}}
+\caption{Annotation support and sequence diversity are associated with GO-term predictability on the 50\% identity benchmark. A) Each point represents a GO term, colored by biological category; the fitted line summarizes the relationship between AP and positive-label support. B) Category-level sequence diversity, calculated from HHsearch profile distances and summarized as mean $\pm$ SD across GO terms.}
+\label{fig:support}
+\end{figure}
+
+These analyses separate effects that would otherwise be conflated. Annotation support partly reflects database sampling and curation effort, and supervised classifiers require positive examples. Representation compactness is derived from the same ESM2 embeddings and GO annotations used in the benchmark, so its association with AP does not independently establish a causal biological mechanism. Instead, it indicates that functions are more predictable when proteins sharing the label occupy a coherent region of learned protein space after accounting for support and category. Sequence diversity adds a further qualification: a label distributed across many distant protein families is harder to recover than a similarly supported label concentrated in a narrower molecular context. The analyses are associative rather than causal, and the GO annotation record remains incomplete and biased, but they help explain why benchmark performance differs across viral biology.
+
+\subsection*{Complementary representations and controls define the ViPRA configuration}
+After establishing that learned representations outperformed matched homology transfer, we asked which representation and classifier should be carried forward into an annotation framework. Differences among learned representations were smaller than differences among biological functions. ESM2--OpenFold exceeded sequence-only ESM2 by 0.014 macro AP, a 1.9\% relative gain, while ProtT5 was the weakest learned representation in matched comparisons. The modest overall gain concealed category-specific effects: OpenFold-derived features improved most for host cell localization and immune modulation, whereas ESMFold-derived features showed their clearest relative gain for entry, assembly and release (Figure~\ref{fig:representation}). Because ESMFold and OpenFold features are predicted representations concatenated with ESM2, and because no dimensionality-matched ablation isolates their independent information content, these differences support partial complementarity rather than a causal claim that structure or evolutionary information alone produced the gains.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{\narfig{thesis_figures/figure_s_embedding_pct_change.pdf}}
+\caption{Category-level changes in support-weighted AP for ESMFold- and OpenFold-augmented representations relative to ESM2 on the 50\% identity resource. Bars show mean percentage change across matched model, hyperparameter and seed combinations; error bars show 95\% confidence intervals.}
+\label{fig:representation}
+\end{figure}
+
+Fine-tuning ESM2 produced small, consistent gains in matched PyTorch controls. ESM2 alone increased from 0.714 to 0.726 after unfreezing the final layer and to 0.730 after unfreezing the final two layers. With frozen OpenFold features, the corresponding values were 0.719, 0.731 and 0.734 (Supplementary Figure S4). Because the fine-tuning controls differ from the fixed-embedding scikit-learn benchmark, they are not directly comparable with the 0.756 fixed-embedding result and do not show that frozen representations are universally superior. Auxiliary controls also argued against adding complexity: physicochemical features changed macro AP by only $7.5 \times 10^{-5}$ across 3,300 paired runs, and lineage features improved ESM2--OpenFold from 0.755 to 0.767 while family was already partly recoverable from ESM2 embeddings (macro F1 0.520; accuracy 0.830). ViPRA was therefore defined as a simple fixed-representation configuration supported by the main benchmark: 50\% identity clusters, frozen ESM2--OpenFold features, and independent two-hidden-layer 256-unit MLP classifiers for the 89 GO terms.
+
+\subsection*{Whole-family withholding reveals a stricter generalization limit}
+The primary homology-aware split evaluates prediction beyond close annotated relatives, not extrapolation to entirely unseen viral families. We therefore treated family withholding as a stress test. Using the same ESM2--OpenFold MLP configuration, macro AP decreased from 0.756 under the homology-aware split to 0.443 when known viral families were generally assigned wholly to held-out folds (Figure~\ref{fig:family}). Viral structure retained the highest category-level AP (0.698), followed by genome processing and enzymatic activity (0.584) and binding and molecular interaction (0.563). Host cell localization (0.503), gene expression and regulation (0.436), entry, assembly and release (0.435), and immune modulation (0.177) were less transferable.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\narfig{main_benchmark/category_mean_pr_roc_curves_family_matched.pdf}}
+\caption{Recovery of viral functions when viral families were excluded from training in the 50\% identity resource. The evaluated model is matched to the primary homology-aware configuration: frozen ESM2--OpenFold representations with independent two-layer 256-unit MLP classifiers. A) Category-level precision--recall curves. B) Category-level support-weighted AP. C) Distribution of seed-averaged AP for individual GO terms within each category.}
+\label{fig:family}
+\end{figure}
+
+The largest category-level decreases relative to the matched homology-aware split occurred for immune modulation (0.618 AP), gene expression and regulation (0.502), and entry, assembly and release (0.385); the smallest decrease was for viral structure (0.201). This distinction is important for application. A protein with no close annotated homologue but from a represented family is not equivalent to a protein from an entirely unrepresented family, and neither setting guarantees prediction for a completely novel protein family. ViPRA predictions therefore depend on the representation of related viral lineages in training data.
+
+\subsection*{ViPRA translates benchmark findings into functional hypotheses}
+Finally, we asked whether the benchmark-selected ViPRA configuration could provide useful biological leads for proteins whose functions were incompletely characterized. For proteins already present in the viral resource, matching clusters were removed before fitting case-study-specific ViPRA models. The case studies were not used to select the model or calculate benchmark performance.
+
+The first case tested recovery of independently established immune-related context. Nomburg \emph{et al.} used remote structural similarity and experiments to show that avian poxvirus LigT-like phosphodiesterases degrade cGAMP and suppress STING signaling~\cite{nomburg-virome-folds}. ViPRA placed some related proteins in host-cell or immune-related contexts, but the experimentally validated pigeonpox LigT-like protein received no threshold-passing term and the long torovirus replicase region could not be evaluated because OpenFold feature generation exceeded memory limits (Table~\ref{tab:ligt}). The case therefore demonstrates a limit as much as a success: ViPRA can sometimes prioritize broad host-cell or immune assays, but it did not recover the principal validated cGAMP phosphodiesterase mechanism.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{p{0.21\textwidth}p{0.18\textwidth}p{0.35\textwidth}p{0.18\textwidth}}
+\toprule
+\textbf{Protein} & \textbf{Cluster} & \textbf{ViPRA terms above threshold} & \textbf{Interpretation} \\
+\midrule
+Murine coronavirus NS2a & UPI00025C6249 & \goterm{host cell cytoplasm} (1.000) & Host-cell context recovered \\
+Pigeonpox LigT-like protein & UPI000EB671A1 & None & Validated mechanism missed \\
+Torovirus replicase LigT-like region & UPI000F0CCE3A & Not evaluated; protein length exceeded OpenFold memory limits & No ViPRA result \\
+Rotavirus VP3 & UPI0024C9A3C9 & \goterm{viral process} (1.000); \goterm{RNA binding} (1.000); \goterm{symbiont-mediated suppression of host innate immune response} (1.000); \goterm{hydrolase activity} (1.000) & Immune and enzymatic context recovered \\
+\bottomrule
+\end{tabular}
+\caption{ViPRA predictions for LigT-like proteins discussed by Nomburg \emph{et al.} Matching clusters were excluded before model fitting. Scores are rounded to three decimals; ``None'' indicates that no GO term exceeded its term-specific decision threshold.}
+\label{tab:ligt}
+\end{table}
+
+The second case examined Tilapia lake virus (TiLV), a highly divergent segmented RNA virus whose polymerase complex and nucleoprotein have only recently been assigned experimentally~\cite{tilv-discovery,tilv-review,tilv-characterization,tilv-polymerase,tilv-nucleoprotein,tilv-proteome}. ViPRA strongly recovered the known polymerase function of segment 1, captured relevant nuclear and virion-associated context for segments 2--4, and generated broad hypotheses for several poorly characterized segments (Table~\ref{tab:tilv}). It also produced a misleading nucleoprotein-related signal for segment 8 rather than the established segment-4 nucleoprotein. The ATP-hydrolysis prediction for segment 10 is a specific unvalidated hypothesis; the current evidence supports nuclear localization but does not establish an ATPase function. Thus, the case study illustrates both practical value and limits: ViPRA can prioritize experiments for divergent viral proteins, especially where conserved replication signal remains, but it does not replace experimental functional assignment.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{p{0.10\textwidth}p{0.23\textwidth}p{0.30\textwidth}p{0.29\textwidth}}
+\toprule
+\textbf{Segment} & \textbf{Current evidence} & \textbf{ViPRA prediction} & \textbf{Interpretation} \\
+\midrule
+1 & Catalytic polymerase subunit & RNA-directed RNA polymerase; viral RNA genome replication; nucleotide binding & Strong recovery of known function \\
+2--3 & Polymerase subunits & Nuclear, chromosome/virion-associated terms & Relevant context, not precise enzymatic role \\
+4 & RNA-binding nucleoprotein & Nucleus; virion component & Virion association recovered; nucleoprotein role missed \\
+5 & Signal peptide and glycosylation sites predicted & Membrane/channel-associated & Consistent with available evidence and sequence-description models~\cite{betadescribe} \\
+6 & Signal peptide and glycosylation sites predicted & No confident prediction & No useful functional signal \\
+7 & Function unknown & Nuclear and virion-membrane context & Broad contextual hypothesis \\
+8 & Function unknown & Ribonucleoprotein complex; nucleus; weak nucleocapsid signal & Misleading relative to segment 4 \\
+9 & Function unknown & Nuclear localization & Broad cellular-context hypothesis \\
+10 & Nuclear localization; function unknown & ATP hydrolysis, with weaker membrane/virion-associated terms & Specific unvalidated hypothesis \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of current evidence and ViPRA predictions across the ten TiLV genome segments. Predictions are interpreted as hypotheses requiring validation, not as experimental functional assignments.}
+\label{tab:tilv}
+\end{table}
+
+The supplement also includes a qualitative DeepGOMeta comparison (Supplementary Tables S4 and S5). That analysis is informative about differences in scope between a metagenomic annotation model and ViPRA, but it is not a matched benchmark because DeepGOMeta was used as released and could not be retrained with the same case-specific exclusions, label vocabulary or calibration. Additional supplementary case studies support the same interpretation across CELO adenovirus proteins, remote herpesvirus structural families, poxvirus immune effectors and the external SnRV genome (Supplementary Tables S6--S9). Across these examples, ViPRA most often supplied localization, genome-replication, membrane, virion or immune-context hypotheses rather than exact molecular mechanisms. That level of output is consistent with the benchmark findings and with the intended role of ViPRA as an experimental prioritization framework.

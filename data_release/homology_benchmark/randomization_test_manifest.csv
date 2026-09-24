@@ -1,0 +1,9 @@
+parameter,value
+random_seed,20260905
+n_permutations,5000
+n_clusters,8487
+n_labels,89
+exchange_unit,held-out cluster (all 89 prediction scores exchanged together)
+fold_handling,original folds preserved
+seed_handling,same cluster exchange applied to all 10 OpenFold seeds
+p_value_correction,Holm correction across BLASTP and HHsearch comparisons

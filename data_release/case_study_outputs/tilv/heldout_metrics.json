@@ -1,0 +1,10 @@
+{
+  "macro_f1": null,
+  "micro_f1": null,
+  "weighted_f1": null,
+  "samples_f1": null,
+  "macro_ap": null,
+  "micro_ap": null,
+  "n_labeled_eval": 0,
+  "n_unlabeled_prediction_only": 7
+}

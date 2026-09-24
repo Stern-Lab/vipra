@@ -1,0 +1,22 @@
+{
+  "dataset": "id0.5",
+  "metadata_tsv": "ANALYSIS_ROOT/trees/unsliced/cov0_id0.5_cov0.7/vertebrate_cluster_summary_go_terms_similarity_split_cv.tsv.gz",
+  "embeddings_npz": "ANALYSIS_ROOT/mmseqs/unsliced/cov0_id0.5_cov0.7/esmfold/vertebrate/reps/esmfold_vertebrate_reps.npz",
+  "label_allowlist_tsv": "ANALYSIS_ROOT/data_prep/uniprot/go_terms_above_0.5_percent_in_both.tsv",
+  "n_annotated_clusters": 9183,
+  "original_embedding_dim": 2560,
+  "compactness_space": "standardized_pca",
+  "pca_variance_threshold": 0.9,
+  "pca_components": 163,
+  "pca_explained_variance": 0.9001602530479431,
+  "normalization": "row-wise L2 normalization of PCA coordinates",
+  "centroid": "mean of normalized label-positive coordinates, then unit-normalized",
+  "metric": "mean cosine similarity of label-positive coordinates to label centroid",
+  "min_label_n": 20,
+  "null_test": {
+    "type": "size-matched random subsets without replacement in the same PCA space",
+    "n_permutations": 1000,
+    "seed": 42,
+    "multiple_testing": "Benjamini-Hochberg across retained GO labels"
+  }
+}

@@ -1,0 +1,411 @@
+\documentclass[12pt]{article}
+\input{../preamble}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\newcommand{\suppfig}[1]{../figures/#1}
+\newcommand{\supptable}[1]{../tables/#1}
+\newcommand{\suppsmalltable}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}}
+\newcommand{\suppcompacttable}{\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}}
+
+\title{Supplementary Information for\\Beyond close sequence homology: predicting viral protein function with learned representations}
+\author{Bar Jacobi, Ritambhara Singh and Adi Stern}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Supplementary Methods}
+\subsection*{GO-term vocabulary and category assignment}
+GO terms were retained when they exceeded 0.5\% prevalence in both the 30\% and 50\% identity cluster resources. The retained 89-term intersection defines the supervised multilabel vocabulary derived from UniProtKB annotations~\cite{uniprot}. The 0.5\% cutoff was used as a minimum-support rule rather than an empirically optimized predictive-performance threshold. It was intended to retain a broad set of viral functions while reducing label sparsity enough for fold balancing, per-label AP estimation and category-level summaries. Applying the same prevalence rule at both clustering resolutions ensured that the 30\% and 50\% benchmarks shared a common annotation vocabulary. Biological categories are manually curated interpretive groupings used for visualization and category-level summaries; they are distinct from the three official GO domains.
+The processed cluster summaries used for this benchmark retained GO term names and identifiers but did not preserve evidence-code strata for the final 89-label analysis. Accordingly, performance is reported against the available UniProtKB annotation record as used in the thesis analyses, rather than separately for experimental, curated computational or automatically inferred GO evidence classes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{\suppfig{thesis_figures/go_term_support_cumulative.pdf}}
+\caption{Reverse cumulative GO-term support distributions in the full 30\% and 50\% identity vertebrate-virus cluster resources. Dashed vertical lines mark 0.5\% of clusters in each resource; the dotted horizontal line marks the 89 retained terms.}
+\label{fig:go-support}
+\end{figure}
+
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.055\textwidth}>{\raggedleft\arraybackslash}p{0.065\textwidth}>{\raggedleft\arraybackslash}p{0.065\textwidth}@{}}
+\caption{Retained GO terms grouped by manually curated biological category. GO identifiers were resolved from the local GO ontology and, for legacy displayed names, verified UniProtKB GO cross-references where available; the G1/S checkpoint label is shown with the corresponding current GO term identifier for modulation by virus of host G1/S transition checkpoint. Prevalence is the percentage of clusters carrying each term at the indicated clustering resolution.}\label{tab:go-categories}\\
+\input{\supptable{go_term_category_mapping_rows.tex}}
+\end{longtable}
+}
+
+\begin{table}[H]
+\centering
+\suppsmalltable
+\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{0.17\textwidth}>{\raggedleft\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+\textbf{Minimum support} & \textbf{Terms} & \textbf{Category composition among retained terms} \\
+\midrule
+80.53 & 89 & Binding 8; entry/assembly/release 15; gene expression/regulation 5; genome processing/enzymatic activity 23; host cell localization 18; immune modulation 8; viral structure 12 \\
+100 & 76 & Binding 8; entry/assembly/release 14; gene expression/regulation 5; genome processing/enzymatic activity 16; host cell localization 16; immune modulation 6; viral structure 11 \\
+150 & 57 & Binding 6; entry/assembly/release 8; gene expression/regulation 5; genome processing/enzymatic activity 12; host cell localization 12; immune modulation 4; viral structure 10 \\
+250 & 40 & Binding 6; entry/assembly/release 4; gene expression/regulation 3; genome processing/enzymatic activity 7; host cell localization 9; immune modulation 3; viral structure 8 \\
+500 & 24 & Binding 5; entry/assembly/release 2; gene expression/regulation 1; genome processing/enzymatic activity 1; host cell localization 6; immune modulation 2; viral structure 7 \\
+\bottomrule
+\end{tabular}
+\caption{Descriptive support-threshold sensitivity within the retained 89-term vocabulary. The first row corresponds to the 0.5\% support cutoff in the 50\% identity resource (80.53 clusters). Higher thresholds show how the retained vocabulary would narrow toward more common terms. This is a descriptive sparsity analysis, not an optimization of predictive performance, and it does not enumerate additional lower-support terms outside the retained vocabulary.}
+\label{tab:go-threshold-sensitivity}
+\end{table}
+
+\begin{table}[H]
+\centering
+\suppsmalltable
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedleft\arraybackslash}p{0.11\textwidth}>{\raggedleft\arraybackslash}p{0.11\textwidth}>{\raggedleft\arraybackslash}p{0.11\textwidth}>{\raggedleft\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+\textbf{Filtering step} & \textbf{30\% clust.} & \textbf{30\% seq.} & \textbf{50\% clust.} & \textbf{50\% seq.} \\
+\midrule
+Vertebrate-associated cluster resource & 15,233 & 4,698,964 & 16,106 & 4,657,059 \\
+Clusters with at least one GO term & 9,260 & -- & 9,954 & -- \\
+Clusters with at least one retained 89-term label & 8,934 & 4,627,257 & 9,618 & 4,586,536 \\
+Member-aware homology-split supervised resource & 8,465 & 4,579,625 & 9,183 & 4,545,051 \\
+Representation-complete evaluation cohort & 7,898 & -- & 8,487 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Cohort construction for the supervised benchmark. The supervised evaluation cohort is a selected subset of vertebrate-associated clusters: clusters lacking retained GO annotations and clusters without complete representation coverage were excluded from benchmark metrics. Dashes indicate sequence counts not available in the existing processed summary files for that final filtering step.}
+\label{tab:cohort-selection}
+\end{table}
+
+\subsection*{Alignment-coverage sensitivity}
+Annotation clusters used 70\% bidirectional coverage to reduce whole-protein annotation merging through fragments, domains or processed polyprotein regions. Fold assignment used a more permissive 30\% identity and 50\% coverage search across all members to reduce leakage through partial homology. Lowering the clustering coverage threshold joined additional components: in the 30\% identity resource, components fell from 3,415 at 70\% coverage to 2,749 at 50\% and 2,370 at 30\%; in the 50\% identity resource, they fell from 6,736 to 6,326 and 6,046. Manual inspection indicated that many partial links reflected polyprotein, truncation, shared-region or alternative-product relationships, although some genuine homologues were also missed by the stricter rule.
+
+\subsection*{Physicochemical feature control}
+Thirty scalar sequence features were appended to fixed embeddings as a robustness control: log length, log molecular weight, isoelectric point, aromaticity, instability index, GRAVY, charge at pH 7, secondary-structure fractions and amino-acid fractions. Across 3,300 paired runs, the mean macro AP change was $7.5 \times 10^{-5}$, indicating little additional information beyond learned representations.
+
+\subsection*{Lineage feature control}
+Lineage features were encoded from realm, order and family using training folds only. In the 50\% identity benchmark, lineage alone achieved macro AP 0.196. Protein-only ESM2--OpenFold achieved 0.755 in the same analysis, and adding lineage increased macro AP to 0.767. The gain was modest in light of the ability to predict family from ESM2 embeddings (macro F1 0.520; accuracy 0.830 across 63 categories).
+
+\subsection*{Homology-transfer parameter sensitivity}
+Before the final matched bootstrap comparison, BLASTP and HHsearch transfer settings were inspected across top-hit counts and E-value thresholds on the broader 50\% identity homology-transfer analysis. BLASTP was weakest when only the top hit was used and strongest with the top five retained hits; adding up to ten hits did not improve macro AP. HHsearch was similarly strongest with five retained hits and was nearly insensitive to E-value cutoffs between $10^{-5}$ and $10^{-2}$. The final paired benchmark therefore used the same top-five, e-value $\leq 10^{-3}$ rule for BLASTP and HHsearch. Because the preliminary sweep used a broader cohort and a different aggregation from the 8,487-cluster matched bootstrap, it was used only to avoid an obviously weak homology-transfer setting; the quantitative learned-versus-homology conclusions are based on the matched benchmark reported in the main text.
+
+\section*{Supplementary Results}
+\subsection*{ProtT5 comparison}
+ProtT5~\cite{prottrans} was weaker than ESM2~\cite{esm2} across all seven categories in 2,360 matched runs, but reproduced the broad biological hierarchy (Pearson $r=0.983$; Spearman $\rho=0.964$). This supports the conclusion that category-level predictability patterns are not unique to ESM2.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{\suppfig{thesis_figures/figure_s_prott5_category_replication.pdf}}
+\caption{Category-level comparison of frozen ESM2 and ProtT5 representations on the 50\% identity resource. A) Mean category macro AP for ESM2 and ProtT5. B) Seed-matched macro-AP difference between ProtT5 and ESM2 for each biological category; values below zero indicate lower ProtT5 performance.}
+\label{fig:prott5}
+\end{figure}
+
+\subsection*{Representation compactness}
+Representation compactness provided explanatory information beyond GO-term support and biological category in the adjusted analysis reported in the main text. In the 50\% identity resource, support alone explained 43.4\% of GO-term AP variation. Adding biological category increased the model $R^2$ to 0.558, and adding compactness increased it to 0.731 ($\Delta R^2=0.173$; F-test $P=3.4 \times 10^{-10}$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\suppfig{function_level_support_compactness_adjusted.pdf}}
+\caption{Relationship between annotation support, representation compactness and GO-term predictability in the 50\% identity resource. A) Mean GO-term AP versus positive-label support. The line is an ordinary least-squares fit against log$_{10}$ support ($R^2=0.434$). B) Category- and support-adjusted partial residual plot for compactness. The x-axis is compactness residualized against log$_{10}$ support and biological category; the y-axis is AP residualized against the same covariates. Adding compactness to the support-plus-category model increased $R^2$ from 0.558 to 0.731 ($\Delta R^2=0.173$; partial $R^2=0.391$; F-test $P=3.4 \times 10^{-10}$). Points are GO terms colored by biological category.}
+\label{fig:compactness}
+\end{figure}
+
+\subsection*{Fine-tuning control}
+Fine-tuning ESM2 produced small but consistent gains relative to matched PyTorch frozen controls. Because these controls differ from the fixed-embedding scikit-learn benchmark, the frozen values in this figure assess only the effect of unfreezing ESM2 layers within the fine-tuning implementation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{\suppfig{thesis_figures/matched_mlp_finetuning_figure.pdf}}
+\caption{Effect of ESM2 fine-tuning with fixed OpenFold features on the 50\% identity benchmark. A) Overall macro AP across frozen and partially unfrozen ESM2 configurations in the OpenFold-fusion model. B) Category-level AP change relative to the frozen ESM2 model for one-layer and two-layer unfreezing. Bars and points show means; error bars show 95\% confidence intervals across five seeds or seed-matched changes.}
+\label{fig:finetuning}
+\end{figure}
+
+\subsection*{Family-held-out stress test}
+The family-held-out evaluation tested transfer to largely unseen viral families. Family assignments were derived from the cluster-level viral lowest common ancestor (LCA). Because one sequence cluster can contain proteins assigned to multiple viral taxa, the taxonomic lineages of cluster members with UniProt taxonomic metadata were traced toward the root, and the deepest shared viral taxonomic node was selected as the cluster LCA. Realm, order and family were then read from the LCA lineage. Clusters whose members shared a family retained that family-level assignment; clusters spanning multiple families, or whose LCA lineage did not contain a family rank, were treated as family-unassigned for family-level analyses.
+
+\begin{table}[H]
+\centering
+\suppsmalltable
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedleft\arraybackslash}p{0.18\textwidth}>{\raggedleft\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+\textbf{Realm} & \textbf{Clusters} & \textbf{Percent} \\
+\midrule
+\emph{Duplodnaviria} & 3,319 & 39.1 \\
+\emph{Varidnaviria} & 2,055 & 24.2 \\
+\emph{Riboviria} & 1,564 & 18.4 \\
+\emph{Monodnaviria} & 1,397 & 16.5 \\
+Unassigned & 147 & 1.7 \\
+\emph{Ribozyviria} & 5 & 0.1 \\
+\bottomrule
+\end{tabular}
+\caption{Realm distribution in the 8,487-cluster 50\% identity benchmark used for lineage controls and family-held-out analyses. Assignments are cluster-level LCA-derived taxa.}
+\label{tab:taxonomy-realms}
+\end{table}
+
+{\suppsmalltable
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedleft\arraybackslash}p{0.18\textwidth}>{\raggedleft\arraybackslash}p{0.16\textwidth}@{}}
+\caption{Order distribution in the 8,487-cluster 50\% identity benchmark used for lineage controls and family-held-out analyses. All LCA-derived order categories are shown.}\label{tab:taxonomy-orders}\\
+\toprule
+\textbf{Order} & \textbf{Clusters} & \textbf{Percent} \\
+\midrule
+\endfirsthead
+\caption[]{Order distribution in the 8,487-cluster 50\% identity benchmark (continued).}\\
+\toprule
+\textbf{Order} & \textbf{Clusters} & \textbf{Percent} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\emph{Herpesvirales} & 3,319 & 39.1 \\
+\emph{Chitovirales} & 1,167 & 13.8 \\
+\emph{Zurhausenvirales} & 776 & 9.1 \\
+\emph{Rowavirales} & 693 & 8.2 \\
+\emph{Mononegavirales} & 442 & 5.2 \\
+\emph{Ortervirales} & 308 & 3.6 \\
+\emph{Nidovirales} & 288 & 3.4 \\
+\emph{Sepolyvirales} & 230 & 2.7 \\
+Unassigned & 202 & 2.4 \\
+\emph{Pimascovirales} & 188 & 2.2 \\
+\emph{Piccovirales} & 171 & 2.0 \\
+\emph{Reovirales} & 156 & 1.8 \\
+\emph{Articulavirales} & 123 & 1.4 \\
+\emph{Cirlivirales} & 107 & 1.3 \\
+\emph{Bunyavirales} & 105 & 1.2 \\
+\emph{Blubervirales} & 71 & 0.8 \\
+\emph{Geplafuvirales} & 52 & 0.6 \\
+\emph{Picornavirales} & 27 & 0.3 \\
+\emph{Stellavirales} & 12 & 0.1 \\
+\emph{Cremevirales} & 9 & 0.1 \\
+\emph{Hepelivirales} & 8 & 0.1 \\
+\emph{Ghabrivirales} & 5 & 0.1 \\
+\emph{Jingchuvirales} & 4 & 0.0 \\
+\emph{Amarillovirales} & 3 & 0.0 \\
+\emph{Rohanvirales} & 3 & 0.0 \\
+\emph{Sobelivirales} & 3 & 0.0 \\
+\emph{Asfuvirales} & 2 & 0.0 \\
+\emph{Durnavirales} & 2 & 0.0 \\
+\emph{Lineavirales} & 2 & 0.0 \\
+\emph{Nodamuvirales} & 2 & 0.0 \\
+\emph{Orthopolintovirales} & 2 & 0.0 \\
+\emph{Recrevirales} & 2 & 0.0 \\
+\emph{Mulpavirales} & 1 & 0.0 \\
+\emph{Ringavirales} & 1 & 0.0 \\
+\emph{Saturnivirales} & 1 & 0.0 \\
+\end{longtable}
+}
+
+{\suppsmalltable
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedleft\arraybackslash}p{0.18\textwidth}>{\raggedleft\arraybackslash}p{0.16\textwidth}@{}}
+\caption{Family distribution in the 8,487-cluster 50\% identity benchmark used for lineage controls and family-held-out analyses. All LCA-derived family categories are shown.}\label{tab:taxonomy-families}\\
+\toprule
+\textbf{Family} & \textbf{Clusters} & \textbf{Percent} \\
+\midrule
+\endfirsthead
+\caption[]{Family distribution in the 8,487-cluster 50\% identity benchmark (continued).}\\
+\toprule
+\textbf{Family} & \textbf{Clusters} & \textbf{Percent} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\emph{Orthoherpesviridae} & 3,069 & 36.2 \\
+\emph{Poxviridae} & 1,167 & 13.8 \\
+\emph{Papillomaviridae} & 776 & 9.1 \\
+\emph{Adenoviridae} & 693 & 8.2 \\
+\emph{Retroviridae} & 308 & 3.6 \\
+\emph{Alloherpesviridae} & 250 & 2.9 \\
+\emph{Polyomaviridae} & 230 & 2.7 \\
+\emph{Iridoviridae} & 188 & 2.2 \\
+\emph{Paramyxoviridae} & 188 & 2.2 \\
+\emph{Parvoviridae} & 171 & 2.0 \\
+\emph{Rhabdoviridae} & 152 & 1.8 \\
+\emph{Coronaviridae} & 145 & 1.7 \\
+\emph{Sedoreoviridae} & 125 & 1.5 \\
+\emph{Anelloviridae} & 123 & 1.4 \\
+\emph{Orthomyxoviridae} & 121 & 1.4 \\
+\emph{Circoviridae} & 100 & 1.2 \\
+\emph{Arteriviridae} & 99 & 1.2 \\
+\emph{Hepadnaviridae} & 71 & 0.8 \\
+Unassigned & 69 & 0.8 \\
+\emph{Genomoviridae} & 52 & 0.6 \\
+\emph{Filoviridae} & 47 & 0.6 \\
+\emph{Pneumoviridae} & 40 & 0.5 \\
+\emph{Arenaviridae} & 39 & 0.5 \\
+\emph{Tobaniviridae} & 32 & 0.4 \\
+\emph{Spinareoviridae} & 31 & 0.4 \\
+\emph{Peribunyaviridae} & 26 & 0.3 \\
+\emph{Caliciviridae} & 21 & 0.2 \\
+\emph{Hantaviridae} & 18 & 0.2 \\
+\emph{Phenuiviridae} & 18 & 0.2 \\
+\emph{Astroviridae} & 12 & 0.1 \\
+\emph{Smacoviridae} & 9 & 0.1 \\
+\emph{Bornaviridae} & 7 & 0.1 \\
+\emph{Vilyaviridae} & 7 & 0.1 \\
+\emph{Hepeviridae} & 6 & 0.1 \\
+\emph{Picornaviridae} & 6 & 0.1 \\
+\emph{Birnaviridae} & 5 & 0.1 \\
+\emph{Kolmioviridae} & 5 & 0.1 \\
+\emph{Chuviridae} & 4 & 0.0 \\
+\emph{Cremegaviridae} & 4 & 0.0 \\
+\emph{Nairoviridae} & 4 & 0.0 \\
+\emph{Flaviviridae} & 3 & 0.0 \\
+\emph{Kirkoviridae} & 3 & 0.0 \\
+\emph{Nyamiviridae} & 3 & 0.0 \\
+\emph{Olifoviridae} & 3 & 0.0 \\
+\emph{Solemoviridae} & 3 & 0.0 \\
+\emph{Sunviridae} & 3 & 0.0 \\
+\emph{Totiviridae} & 3 & 0.0 \\
+\emph{Adintoviridae} & 2 & 0.0 \\
+\emph{Amnoonviridae} & 2 & 0.0 \\
+\emph{Asfarviridae} & 2 & 0.0 \\
+\emph{Gresnaviridae} & 2 & 0.0 \\
+\emph{Lispiviridae} & 2 & 0.0 \\
+\emph{Matonaviridae} & 2 & 0.0 \\
+\emph{Nanghoshaviridae} & 2 & 0.0 \\
+\emph{Nodaviridae} & 2 & 0.0 \\
+\emph{Oomyviridae} & 2 & 0.0 \\
+\emph{Picobirnaviridae} & 2 & 0.0 \\
+\emph{Pistolviridae} & 2 & 0.0 \\
+\emph{Redondoviridae} & 2 & 0.0 \\
+\emph{Anicreviridae} & 1 & 0.0 \\
+\emph{Mahapunaviridae} & 1 & 0.0 \\
+\emph{Nanhypoviridae} & 1 & 0.0 \\
+\emph{Pecoviridae} & 1 & 0.0 \\
+\end{longtable}
+}
+
+As a lineage-recoverability check, we also trained a multinomial logistic-regression probe to predict cluster family from frozen representations in the primary homology-aware folds, using feature standardization fitted within each training fold. From ESM2 embeddings alone, the probe predicted 63 family categories with accuracy 0.830 and macro F1 0.520; the majority-family baseline accuracy was 0.362. Adding OpenFold features produced similar values (accuracy 0.834; macro F1 0.521). These values indicate that family information is partially encoded in the learned representation space, without requiring explicit family features.
+
+\subsection*{External model comparison: DeepGOMeta}
+We applied the released DeepGOMeta model~\cite{deepgometa} to the same structure-guided and TiLV proteins used in the case studies. This analysis is qualitative and is not equivalent to the matched BLASTP/HHsearch benchmark. In the homology benchmark, all methods used the same proteins, folds, GO vocabulary and training-fold-only annotation sources. In the DeepGOMeta comparison, ViPRA used case-study-specific fits that excluded matched clusters for the evaluated proteins, whereas DeepGOMeta was used as released and could not be retrained with equivalent exclusions. The compared systems also used different training data, label vocabularies and score calibrations. For the Nomburg comparison, DeepGOMeta outputs from its three GO-domain models were combined for display, and terms in the compact comparison were restricted to ViPRA's vocabulary and filtered at 0.5. These facts support qualitative interpretation of which biological leads each system produced, but not a direct claim that either model is generally superior. A controlled performance comparison would require matched training exclusions, a shared evaluation protein set, a common annotation vocabulary and calibrated or rank-based metrics computed identically for both systems.
+
+The structure-guided comparison is based on Nomburg \emph{et al.}, who used remote structural similarity to nominate viral protein functions and experimentally validated cGAMP-degrading activity for an avian poxvirus LigT-like phosphodiesterase~\cite{nomburg-virome-folds}. The table therefore separates structure-based assignments from experimentally validated activity where applicable.
+
+\begin{table}[H]
+\centering
+\suppcompacttable
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+\textbf{Protein group} & \textbf{Evidence reported by Nomburg \emph{et al.}} & \textbf{ViPRA} & \textbf{DeepGOMeta} \\
+\midrule
+UL43-like proteins & Structural similarity to cellular nucleoside transporters; transport function not experimentally validated & Identified all four as membrane proteins, sometimes with virus-envelope or attachment context & Identified membrane association for three of four and broad viral or host-cell context for the fourth \\
+LigT-like proteins & Structural inference with experimental cGAMP-degradation evidence for one avian poxvirus protein & Recovered cellular or immune-related context for some examples & Predicted a bond-breaking enzyme activity for two RNA-virus examples \\
+I3L/OPG079 & OB-fold similarity suggested single-stranded-DNA binding; function not experimentally validated & Strongly predicted viral DNA copying & Predicted \goterm{DNA binding} (0.621), \goterm{viral DNA genome replication} (0.677) and \goterm{viral genome replication} (0.786) \\
+\bottomrule
+\end{tabular}
+\caption{Qualitative comparison with the structure-guided proteins discussed by Nomburg \emph{et al.}. Predictions came from a case-study-specific ViPRA fit that excluded matched clusters; DeepGOMeta was used as released without equivalent exclusion or score calibration.}
+\label{tab:deepgometa-nomburg}
+\end{table}
+
+The TiLV comparison uses current segment-level evidence from studies that assigned the divergent polymerase complex, validated the segment-4 nucleoprotein by RNA-binding and protein--RNA-complex experiments, and measured protein expression or subcellular localization~\cite{tilv-polymerase,tilv-nucleoprotein,tilv-proteome}. Predictions for segments without established molecular functions are treated as hypotheses.
+
+\begin{table}[H]
+\centering
+\suppcompacttable
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+\textbf{Segment} & \textbf{ViPRA} & \textbf{DeepGOMeta} \\
+\midrule
+1 & \goterm{RNA-directed RNA polymerase activity} (1.000); \goterm{viral RNA genome replication} (0.990); \goterm{nucleotide binding} (0.988) & \goterm{viral genome replication} (0.826), broad metabolic and viral-process terms; \goterm{viral RNA genome replication} scored 0.330 \\
+2--3 & Strong \goterm{nucleus} predictions for both; \goterm{chromosome organization} and virion context also appear & Broad viral and host-cell context; \goterm{nucleus} for segment 2 (0.591) and \goterm{virion component} for segment 3 (0.659) \\
+4 & \goterm{nucleus} (0.747) and \goterm{virion component} (0.366), but not the established RNA-binding nucleoprotein role & Broad viral and host-cell context, but not the established nucleoprotein role \\
+5--7 & \goterm{membrane} and channel context for segment 5; no confident call for segment 6; \goterm{nucleus} and \goterm{virion membrane} for segment 7 & Broad viral, host-cell or virion context, prioritizing localization and particle-association experiments \\
+8 & \goterm{ribonucleoprotein complex} (0.786), \goterm{nucleus} (0.420) and \goterm{viral nucleocapsid} (0.020), although these signals would more appropriately identify segment 4 & \goterm{virion component} (0.831), \goterm{viral process} (0.802) and \goterm{viral capsid} (0.693), also failing to identify segment 4 as the nucleoprotein \\
+9--10 & \goterm{nucleus} for segment 9; \goterm{ATP hydrolysis activity} for segment 10, with weaker viral-tegument and Golgi-membrane terms & Mainly broad viral and host-cell context; \goterm{nucleus} for segment 10 (0.465) \\
+\bottomrule
+\end{tabular}
+\caption{Qualitative TiLV comparison. ViPRA predictions are from a case-study-specific fit that excluded all TiLV examples. DeepGOMeta was used without a matched exclusion control; scores are model-specific and not directly comparable between columns.}
+\label{tab:deepgometa-tilv}
+\end{table}
+
+The structure-guided comparison produced mixed results. ViPRA consistently identified transporter-shaped proteins as membrane proteins and placed some alarm-signal-degrading enzymes in cellular or immune-related settings. DeepGOMeta gave the more specific enzyme prediction for two of those proteins and added DNA binding for I3L/OPG079.
+
+For TiLV, DeepGOMeta frequently returned broad viral-process, host-cell and virion terms that are useful in metagenomic analysis but largely reconfirm context already known for an assembled viral genome. ViPRA more often differentiated candidate roles or locations across segments. Neither model recovered the experimentally supported segment-4 nucleoprotein. The comparison therefore supports a difference in intended scope, not uniform dominance.
+
+\subsection*{Additional case studies}
+Additional retrospective applications examined computationally reannotated CELO proteins, remote herpesvirus structural families, poxvirus immune effectors and the external SnRV genome~\cite{celo-reannotation,herpesfolds,poxvirus-eti,snrv-genome,snrv-promoter-orf}. These analyses support the breadth of ViPRA's use while being less central than the benchmark and Tilapia lake virus examples.
+
+Washietl and Eisenhaber computationally reannotated poorly understood genes near the ends of the fowl adenovirus 1 CELO genome~\cite{celo-reannotation}. Their assignments were sequence-based hypotheses for previously unassigned ORFs, not experimental validation. The matched CELO clusters were removed before fitting the case-study-specific ViPRA model, so the comparison asks whether ViPRA independently recovers similar broad contexts.
+
+\begin{table}[H]
+\centering
+\suppsmalltable
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+\textbf{CELO proteins} & \textbf{Computational assignment from Washietl and Eisenhaber} & \textbf{ViPRA prediction after excluding matched CELO clusters} \\
+\midrule
+ORF9, ORF10, ORF11 & Predicted transmembrane glycoproteins; computational hypothesis only & Strong membrane-associated context, consistent with a localization or membrane-interaction follow-up \\
+ORF18, ORF19 & Predicted lipase-like proteins; enzymatic activity not experimentally validated & Mostly membrane context, with only weak hydrolase-like signal \\
+ORF2, ORF12, ORF13, ORF14 & Predicted parvovirus-like replication proteins; DNA-unwinding activity not experimentally validated & Nucleus, DNA binding and viral DNA-copying context for most of the group \\
+ORF16 & Predicted ADP-ribosyltransferase; activity not experimentally validated & Broad viral-context predictions only; the specific transferase hypothesis was not recovered \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the CELO adenovirus case study. The middle column reports prior computational assignments rather than validated functions; the right column reports ViPRA hypotheses from a model fitted after excluding matched CELO clusters.}
+\label{tab:celo}
+\end{table}
+
+Soh \emph{et al.} used proteome-wide predicted structural comparisons in the HerpesFolds study to connect divergent human herpesvirus proteins into remote structural families~\cite{herpesfolds}. The table below compares ViPRA outputs with those structure-based family assignments, which suggest candidate roles but do not experimentally validate every member.
+
+\begin{table}[H]
+\centering
+\suppsmalltable
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+\textbf{HerpesFolds family} & \textbf{Structure-based assignment} & \textbf{ViPRA hypothesis} \\
+\midrule
+UL43\slash BMRF2\slash ORF58 ENT-like & Transporter-like structures suggested membrane transport or viral spread & Membrane association for every cluster, often with envelope or host-membrane context \\
+US2\slash ORF2 DHFR-like & Possible nucleotide-metabolism role & Mixed membrane and DNA-related predictions without one clear shared activity \\
+UL112-113\slash UL4\slash ORF56 & Nuclear viral replication-compartment context & Nuclear and DNA-copying context for several members \\
+LANA\slash EBNA1\slash UL3\slash ORF58 & Shared DNA-binding region & DNA binding and nuclear location strongest for characterized members \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the remote herpesvirus structural-family case study. Matching clusters were excluded before case-study-specific ViPRA fitting.}
+\label{tab:herpes}
+\end{table}
+
+Remick \emph{et al.} experimentally expressed small poxvirus proteins in human immune cells and measured immune-associated cellular phenotypes~\cite{poxvirus-eti}. These data provide experimentally grounded context for related effectors that can activate inflammatory responses, suppress innate immune signaling or alter other cellular pathways.
+
+\begin{table}[H]
+\centering
+\suppsmalltable
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+\textbf{Poxvirus effector class} & \textbf{Experimental finding} & \textbf{ViPRA hypothesis} \\
+\midrule
+MYXV\slash Rabbit fibroma M3.1 & Activated NF-$\kappa$B-associated inflammatory response & Viral-particle, membrane and cytoplasmic context \\
+Swinepox M3.1 homolog & Activated NF-$\kappa$B-associated inflammatory response & Viral entry, envelope and membrane context \\
+Cowpox\slash VACV B14-like homolog & Suppressed NF-$\kappa$B-associated innate immune signaling & Cytoplasmic and membrane context plus suppression-of-innate-immunity terms \\
+VACV A52-like outgroup & Affected a different cellular signaling pathway & Membrane, cytoplasmic and viral-particle context plus host-cell-death-related prediction \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the poxvirus immune-effector case study. Matching clusters were excluded before case-study-specific ViPRA fitting.}
+\label{tab:pox}
+\end{table}
+
+The snakehead retrovirus (SnRV) genome was originally described from infected fish cells releasing retrovirus-like particles, followed by genome sequencing and annotation from genome organization and conserved retroviral features~\cite{snrv-genome}. Later work tested the proposed 3'ORF regulatory role and argued against a major transactivation function~\cite{snrv-promoter-orf}. Because no SnRV proteins matched the 50\% identity resource, ViPRA was applied as an external protein-level hypothesis generator.
+
+\begin{table}[H]
+\centering
+\suppsmalltable
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+\textbf{SnRV protein} & \textbf{Prior evidence} & \textbf{ViPRA hypothesis} \\
+\midrule
+Env & Inferred from genome organization and sequence features & Membrane, with weaker envelope and attachment predictions \\
+ORF3 & Leader-peptide context; no established homologous function & Membrane and viral-envelope context \\
+Gag--Pol & Conserved retroviral domains and transcript organization & Protease activity, zinc binding and retroviral context \\
+Gag & Retroviral genome organization and conserved features & RNA binding, viral core and membrane context \\
+ORF1 & No recognizable relatives or functional evidence & No confident prediction \\
+ORF2 & Function unknown & Membrane and virus-attachment context \\
+3'ORF & Later experiments argued against major regulatory-protein role & No confident prediction and no gene-regulation signal \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the external SnRV case study. No SnRV proteins matched the 50\% identity resource; predictions are external protein-level hypotheses.}
+\label{tab:snrv}
+\end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{../../thesis/references}
+\end{document}

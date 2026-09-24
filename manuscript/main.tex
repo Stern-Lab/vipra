@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+\input{preamble}
+
+\title{Beyond close sequence homology: predicting viral protein function with learned representations}
+\author{
+\parbox{0.92\textwidth}{\centering
+Bar Jacobi\textsuperscript{1,2}, Ritambhara Singh\textsuperscript{3,4} and Adi Stern\textsuperscript{1,2}\\[0.7em]
+{\footnotesize
+\textsuperscript{1}The Shmunis School of Biomedicine and Cancer Research, George S. Wise Faculty of Life Sciences, Tel Aviv University, Tel Aviv, Israel\\
+\textsuperscript{2}Edmond J. Safra Center for Bioinformatics, Tel Aviv University, Tel Aviv, Israel\\
+\textsuperscript{3}Siebel School of Computing and Data Science, University of Illinois Urbana-Champaign, Urbana, IL, USA\\
+\textsuperscript{4}Department of Computer Science, Brown University, Providence, RI, USA\\
+Correspondence: sternadi@post.tau.ac.il}}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Viral sequencing is revealing proteins faster than experiments can assign their functions, leaving many proteins from newly detected vertebrate viruses without close characterized homologues. This limits interpretation in settings such as surveillance, outbreak investigation and aquaculture, where genome sequences often arrive before the encoded proteins are understood. We built a homology-aware benchmark for vertebrate viral protein function prediction to ask whether learned protein representations recover functional signal beyond direct annotation transfer. The benchmark uses viral protein clusters, a shared 89-term Gene Ontology vocabulary and train--test splits that keep close annotated relatives in the same fold. In held-out evaluation, the strongest ESM2--OpenFold representation achieved macro average precision (AP) of 0.756 (95\% bootstrap CI, 0.745--0.764), compared with 0.677 for HHsearch and 0.673 for BLASTP. Performance varied more by biological function than by representation type: genome-processing and structural terms were recovered more reliably than immune-modulation and host cell localization terms. Across GO terms, predictability was associated with annotation support, representation-space coherence and sequence diversity, indicating that functional recovery depends on both available annotation and molecular coherence. We introduce Viral Protein Representation-based Annotation (ViPRA), a framework for ranking functional hypotheses for incompletely characterized viral proteins and prioritizing experimental follow-up rather than making definitive functional assignments.
+\end{abstract}
+
+\section*{Introduction}
+\input{sections/introduction}
+
+\section*{Materials and Methods}
+\input{sections/methods}
+
+\section*{Results}
+\input{sections/results}
+
+\section*{Discussion}
+\input{sections/discussion}
+
+\section*{Supplementary Data}
+Supplementary Data are available at NAR Online.
+
+\section*{Data Availability}
+Benchmark accession lists, train--test splits, trained model artifacts, prediction outputs and processed figure data will be made available through [repository and DOI to be completed].
+
+\section*{Code Availability}
+Analysis and model-training code will be made available through [source-code repository and archived release DOI to be completed].
+
+\section*{Funding}
+[Funding information to be completed.]
+
+\section*{Acknowledgements}
+[Acknowledgements to be completed.]
+
+\section*{Conflict of Interest}
+[Conflict-of-interest statement to be completed.]
+
+\bibliographystyle{unsrtnat}
+\bibliography{../thesis/references}
+
+\end{document}

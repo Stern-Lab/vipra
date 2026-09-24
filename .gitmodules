@@ -1,0 +1,3 @@
+[submodule "external/openfold"]
+	path = external/openfold
+	url = https://github.com/aqlaboratory/openfold.git

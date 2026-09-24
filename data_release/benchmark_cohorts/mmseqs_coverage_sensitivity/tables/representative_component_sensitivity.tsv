@@ -1,0 +1,7 @@
+coverage_threshold	n_nodes	n_edges	n_components	n_non_singleton_components	n_clusters_joining_another	fraction_clusters_joining_another	median_component_size	p90_component_size	p95_component_size	p99_component_size	max_component_size	mixed_label_components	mixed_fold_components	cross_fold_edges	n_unique_go_labels	go_positive_cluster_support	setting	analysis_level
+0.7	8465	37147	3415	1015	6065	0.7164796219728293	1.0	5.0	9.0	20.0	140	525	190	2085	51	8465	id0.3	supervised cluster representatives
+0.5	8465	47017	2749	971	6687	0.7899586532782044	1.0	6.0	12.0	29.0	231	519	230	3330	51	8465	id0.3	supervised cluster representatives
+0.3	8465	55022	2370	879	6974	0.8238629651506202	1.0	7.0	14.0	34.309999999999945	233	493	288	6931	51	8465	id0.3	supervised cluster representatives
+0.7	9183	5828	6736	1073	3520	0.3833169988021344	1.0	2.0	3.0	7.0	49	376	114	316	51	9183	id0.5	supervised cluster representatives
+0.5	9183	7463	6326	1160	4017	0.43743874550800393	1.0	2.0	3.0	8.0	63	444	139	565	51	9183	id0.5	supervised cluster representatives
+0.3	9183	8569	6046	1148	4285	0.4666231079168028	1.0	2.0	3.0	10.0	99	466	207	1251	51	9183	id0.5	supervised cluster representatives

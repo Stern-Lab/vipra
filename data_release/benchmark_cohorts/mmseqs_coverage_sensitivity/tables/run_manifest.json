@@ -1,0 +1,20 @@
+{
+  "mmseqs_version": "18.8cc5c",
+  "coverage_definition": "min(qcov, tcov), corresponding to original --cov-mode 0",
+  "representative_search": {
+    "sensitivity": 7.5,
+    "evalue": 0.001,
+    "coverage_filter": 0,
+    "max_seqs": 1000000
+  },
+  "settings": {
+    "id0.3": {
+      "identity": 0.3,
+      "dataset": "cov0_id0.3_cov0.7"
+    },
+    "id0.5": {
+      "identity": 0.5,
+      "dataset": "cov0_id0.5_cov0.7"
+    }
+  }
+}

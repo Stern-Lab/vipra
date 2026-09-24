@@ -1,0 +1,24 @@
+{
+  "n_bootstrap": 1000,
+  "random_seed": 20260904,
+  "n_matched_clusters": 8487,
+  "n_labels": 89,
+  "learned_predictions": "AP calculated for each seed 42--51 and fold, then averaged",
+  "bootstrap_unit": "held-out protein cluster, resampled with replacement within each fold",
+  "paired_resamples": true,
+  "homology_score_definition": {
+    "BLASTP": "BLASTP bit score",
+    "HHsearch": "score in column 12 of HHsearch 12-column BLAST-tab output",
+    "transfer": "filter at E-value <= 1e-3, rank by score, retain top five training-fold hits, and take the maximum score per GO term"
+  },
+  "learned_runs": {
+    "ESM2": "ANALYSIS_ROOT/unsliced_go_terms_models_full_grid_similarity_split_connected_comps/go_terms_above_0.5_percent_in_both/id0.5/esm2/mlp/h256_l2_e500_es0",
+    "ProtT5": "ANALYSIS_ROOT/unsliced_go_terms_models_full_grid_similarity_split_connected_comps/go_terms_above_0.5_percent_in_both/id0.5/prott5/mlp/h256_l2_e500_es0",
+    "ESMFold": "ANALYSIS_ROOT/unsliced_go_terms_models_full_grid_similarity_split_connected_comps/go_terms_above_0.5_percent_in_both/id0.5/esmfold/mlp/h256_l2_e200_es0",
+    "OpenFold": "ANALYSIS_ROOT/unsliced_go_terms_models_full_grid_similarity_split_connected_comps/go_terms_above_0.5_percent_in_both/id0.5/openfold/mlp/h256_l2_e200_es0"
+  },
+  "homology_runs": {
+    "BLASTP": "ANALYSIS_ROOT/docs/thesis/analysis/homology_bootstrap/matched_homology/blastp",
+    "HHsearch": "ANALYSIS_ROOT/docs/thesis/analysis/homology_bootstrap/matched_homology/hhsearch_full"
+  }
+}

@@ -1,0 +1,9 @@
+metric	value
+support_r2	0.4335438410599354
+support_category_r2	0.5578800219628182
+support_category_compactness_r2	0.7306659830722835
+support_category_compactness_diversity_r2	0.7450406597672656
+compactness_delta_r2	0.1727859611094653
+compactness_partial_r2	0.39081238055913914
+compactness_f_stat	51.322432444420826
+compactness_f_test_p	3.429191646415033e-10

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;font-size:14px;fill:#222}.tick{font-size:12px}.axis{stroke:#333;stroke-width:1}.grid{stroke:#ddd;stroke-width:1}</style>
+<line class="grid" x1="70" y1="355.0" x2="500" y2="355.0"/>
+<text class="tick" text-anchor="end" x="62" y="359.0">0.0</text>
+<line class="grid" x1="70" y1="275.0" x2="500" y2="275.0"/>
+<text class="tick" text-anchor="end" x="62" y="279.0">2.1</text>
+<line class="grid" x1="70" y1="195.0" x2="500" y2="195.0"/>
+<text class="tick" text-anchor="end" x="62" y="199.0">4.3</text>
+<line class="grid" x1="70" y1="115.0" x2="500" y2="115.0"/>
+<text class="tick" text-anchor="end" x="62" y="119.0">6.4</text>
+<line class="grid" x1="70" y1="35.0" x2="500" y2="35.0"/>
+<text class="tick" text-anchor="end" x="62" y="39.0">8.6</text>
+<line class="axis" x1="70.0" y1="355" x2="70.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="70.0" y="375">0.0</text>
+<line class="axis" x1="156.0" y1="355" x2="156.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="156.0" y="375">0.2</text>
+<line class="axis" x1="242.0" y1="355" x2="242.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="242.0" y="375">0.4</text>
+<line class="axis" x1="328.0" y1="355" x2="328.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="328.0" y="375">0.6</text>
+<line class="axis" x1="414.0" y1="355" x2="414.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="414.0" y="375">0.8</text>
+<line class="axis" x1="500.0" y1="355" x2="500.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="500.0" y="375">1.0</text>
+<line x1="371.0" y1="35" x2="371.0" y2="355" stroke="#555" stroke-dasharray="5,5"/>
+<polyline fill="none" stroke="#31688e" stroke-width="2.5" points="75.4,351.2 86.1,347.2 96.9,343.8 107.6,335.8 118.4,335.1 129.1,334.1 139.9,327.0 150.6,324.6 161.4,328.9 172.1,335.5 182.9,335.6 193.6,328.9 204.4,332.2 215.1,328.6 225.9,330.7 236.6,329.5 247.4,333.7 258.1,335.5 268.9,332.2 279.6,336.0 290.4,333.3 301.1,331.0 311.9,330.3 322.6,329.0 333.4,328.1 344.1,322.3 354.9,320.4 365.6,318.0 376.4,318.8 387.1,324.5 397.9,318.6 408.6,315.8 419.4,309.5 430.1,314.4 440.9,311.7 451.6,287.7 462.4,287.3 473.1,275.7 483.9,219.4 494.6,128.7"/>
+<polyline fill="none" stroke="#35b779" stroke-width="2.5" points="75.4,345.7 86.1,342.1 96.9,331.1 107.6,316.4 118.4,306.3 129.1,314.4 139.9,327.4 150.6,329.4 161.4,330.6 172.1,328.2 182.9,332.5 193.6,323.9 204.4,334.3 215.1,336.6 225.9,338.0 236.6,336.7 247.4,336.7 258.1,337.0 268.9,334.8 279.6,338.0 290.4,334.4 301.1,332.9 311.9,324.3 322.6,332.5 333.4,329.2 344.1,325.4 354.9,321.4 365.6,318.1 376.4,325.0 387.1,328.5 397.9,324.4 408.6,329.6 419.4,321.6 430.1,326.5 440.9,317.5 451.6,302.0 462.4,311.4 473.1,292.8 483.9,234.2 494.6,58.7"/>
+<line class="axis" x1="70" y1="355" x2="500" y2="355"/>
+<line class="axis" x1="70" y1="35" x2="70" y2="355"/>
+<text text-anchor="middle" x="285.0" y="412">Pair coverage: min(query, target)</text>
+<text text-anchor="middle" transform="translate(18 195.0) rotate(-90)">Density</text>
+<line class="grid" x1="630" y1="355.0" x2="1060" y2="355.0"/>
+<text class="tick" text-anchor="end" x="622" y="359.0">2021</text>
+<line class="grid" x1="630" y1="275.0" x2="1060" y2="275.0"/>
+<text class="tick" text-anchor="end" x="622" y="279.0">3287</text>
+<line class="grid" x1="630" y1="195.0" x2="1060" y2="195.0"/>
+<text class="tick" text-anchor="end" x="622" y="199.0">4553</text>
+<line class="grid" x1="630" y1="115.0" x2="1060" y2="115.0"/>
+<text class="tick" text-anchor="end" x="622" y="119.0">5819</text>
+<line class="grid" x1="630" y1="35.0" x2="1060" y2="35.0"/>
+<text class="tick" text-anchor="end" x="622" y="39.0">7085</text>
+<line class="axis" x1="673.0" y1="355" x2="673.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="673.0" y="375">30</text>
+<line class="axis" x1="845.0" y1="355" x2="845.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="845.0" y="375">50</text>
+<line class="axis" x1="1017.0" y1="355" x2="1017.0" y2="360"/>
+<text class="tick" text-anchor="middle" x="1017.0" y="375">70</text>
+<polyline fill="none" stroke="#31688e" stroke-width="2.5" points="673.0,332.9 845.0,309.0 1017.0,266.9"/>
+<circle cx="673.0" cy="332.9" r="4" fill="#31688e"/>
+<circle cx="845.0" cy="309.0" r="4" fill="#31688e"/>
+<circle cx="1017.0" cy="266.9" r="4" fill="#31688e"/>
+<polyline fill="none" stroke="#35b779" stroke-width="2.5" points="673.0,100.7 845.0,83.0 1017.0,57.1"/>
+<circle cx="673.0" cy="100.7" r="4" fill="#35b779"/>
+<circle cx="845.0" cy="83.0" r="4" fill="#35b779"/>
+<circle cx="1017.0" cy="57.1" r="4" fill="#35b779"/>
+<line class="axis" x1="630" y1="355" x2="1060" y2="355"/>
+<line class="axis" x1="630" y1="35" x2="630" y2="355"/>
+<text text-anchor="middle" x="845.0" y="412">Minimum coverage threshold (%)</text>
+<text text-anchor="middle" transform="translate(570 195.0) rotate(-90)">Representative connected components</text>
+<line x1="850" y1="55" x2="880" y2="55" stroke="#31688e" stroke-width="3"/>
+<text x="888" y="60">30% identity</text>
+<line x1="850" y1="77" x2="880" y2="77" stroke="#35b779" stroke-width="3"/>
+<text x="888" y="82">50% identity</text>
+</svg>

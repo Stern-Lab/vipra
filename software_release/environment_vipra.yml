@@ -1,0 +1,28 @@
+name: vipra-predict
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pytorch=2.3.1
+  - pytorch-cuda=12.1
+  - numpy=1.26.4
+  - pandas=2.3.3
+  - scipy
+  - scikit-learn=1.7.2
+  - joblib=1.5.2
+  - h5py=3.9.0
+  - tqdm
+  - click
+  - pyyaml
+  - jsonschema
+  - pyarrow
+  - fastparquet
+  - matplotlib
+  - seaborn
+  - biopython
+  - lightgbm
+  - pip
+  - pip:
+      - fair-esm==2.0.1

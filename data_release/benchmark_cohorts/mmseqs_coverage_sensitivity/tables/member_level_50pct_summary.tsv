@@ -1,0 +1,3 @@
+setting	analysis_level	coverage_threshold	n_benchmark_members	n_member_rows_used	n_supervised_clusters	n_components	n_non_singleton_components	n_clusters_joining_another	fraction_clusters_joining_another	median_component_size	p95_component_size	p99_component_size	max_component_size	mixed_label_components	mixed_fold_components
+id0.3	all benchmark member sequences (existing MMseqs cluster)	0.5	4572914	4572914	8465	3208	1255	6512	0.7692852923803899	1.0	9.0	18.0	222	628	0
+id0.5	all benchmark member sequences (existing MMseqs cluster)	0.5	4538560	4538560	9183	6344	1288	4127	0.4494174017205706	1.0	3.0	7.0	42	494	0

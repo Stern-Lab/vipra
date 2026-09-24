@@ -1,0 +1,27 @@
+name: vipra-openfold
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - pytorch=2.1
+  - pytorch-cuda=11.8
+  - numpy=1.23.5
+  - pandas=2.3.3
+  - scipy=1.15.3
+  - h5py
+  - biopython
+  - pyyaml=6.0
+  - ml-collections
+  - tqdm
+  - click
+  - openmm
+  - pdbfixer
+  - hmmer
+  - hhsuite
+  - kalign2
+  - pip
+  - pip:
+      - dm-tree==0.1.10

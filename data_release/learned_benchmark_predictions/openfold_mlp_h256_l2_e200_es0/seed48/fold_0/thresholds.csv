@@ -1,0 +1,90 @@
+label,threshold,train_f1_at_threshold
+membrane,0.8799999952316284,0.9923365116119385
+host cell nucleus,0.8199999928474426,0.9997804760932922
+DNA binding,0.23000000417232513,0.9961423277854919
+host cell cytoplasm,0.029999999329447746,1.0
+viral envelope,0.20999999344348907,1.0
+symbiont entry into host cell,0.3100000023841858,0.9985141158103943
+virion membrane,0.10999999940395355,1.0
+ATP binding,0.009999999776482582,1.0
+zinc ion binding,0.15000000596046448,1.0
+RNA binding,0.5600000023841858,0.9907881021499634
+DNA replication,0.3700000047683716,0.99745112657547
+structural molecule activity,0.009999999776482582,1.0
+DNA-templated transcription,0.009999999776482582,1.0
+viral capsid,0.029999999329447746,1.0
+virion component,0.019999999552965164,1.0
+virion attachment to host cell,0.009999999776482582,1.0
+host cell,0.019999999552965164,1.0
+viral tegument,0.009999999776482582,1.0
+host cell plasma membrane,0.019999999552965164,1.0
+host cell Golgi apparatus,0.11999999731779099,0.9867309927940369
+symbiont-mediated suppression of host type I interferon-mediated signaling pathway,0.15000000596046448,0.9540078639984131
+symbiont-mediated suppression of host innate immune response,0.029999999329447746,1.0
+metal ion binding,0.15000000596046448,0.997032642364502
+host cell membrane,0.019999999552965164,1.0
+proteolysis,0.029999999329447746,1.0
+hydrolase activity,0.029999999329447746,1.0
+viral penetration into host nucleus,0.029999999329447746,1.0
+RNA-directed RNA polymerase activity,0.009999999776482582,1.0
+DNA-binding transcription factor activity,0.009999999776482582,1.0
+nucleotide binding,0.009999999776482582,1.0
+regulation of DNA-templated transcription,0.009999999776482582,1.0
+viral nucleocapsid,0.019999999552965164,1.0
+viral DNA genome replication,0.019999999552965164,1.0
+symbiont-mediated perturbation of host ubiquitin-like protein modification,0.019999999552965164,1.0
+endonuclease activity,0.550000011920929,1.0
+host cell endoplasmic reticulum membrane,0.009999999776482582,1.0
+host cell Golgi membrane,0.9399999976158142,1.0
+RNA helicase activity,0.009999999776482582,1.0
+fusion of virus membrane with host plasma membrane,0.009999999776482582,1.0
+host cell endosome,0.019999999552965164,1.0
+viral RNA genome replication,0.009999999776482582,1.0
+T=1 icosahedral viral capsid,0.009999999776482582,1.0
+helicase activity,0.9800000190734863,0.970588207244873
+viral process,0.019999999552965164,1.0
+viral genome replication,0.009999999776482582,1.0
+symbiont-mediated perturbation of host apoptosis,0.009999999776482582,1.0
+symbiont-mediated perturbation of host cell cycle G1/S transition checkpoint,0.019999999552965164,1.0
+endocytosis involved in viral entry into host cell,0.7300000190734863,0.980079710483551
+cysteine-type endopeptidase activity,0.009999999776482582,1.0
+microtubule-dependent intracellular transport of viral material towards nucleus,0.009999999776482582,1.0
+ATP hydrolysis activity,0.019999999552965164,1.0
+regulation of DNA replication,0.009999999776482582,1.0
+viral translational frameshifting,0.019999999552965164,1.0
+fusion of virus membrane with host endosome membrane,0.5299999713897705,1.0
+host cell nucleolus,0.009999999776482582,1.0
+ribonucleoprotein complex,0.009999999776482582,1.0
+extracellular region,0.019999999552965164,1.0
+nucleotidyltransferase activity,0.009999999776482582,1.0
+protein domain specific binding,0.009999999776482582,1.0
+monoatomic ion transmembrane transport,0.009999999776482582,1.0
+symbiont-mediated suppression of host gene expression,0.009999999776482582,1.0
+identical protein binding,0.5699999928474426,0.9805825352668762
+channel activity,0.009999999776482582,1.0
+serine-type endopeptidase activity,0.009999999776482582,1.0
+viral DNA genome packaging,0.019999999552965164,1.0
+chromosome organization,0.019999999552965164,1.0
+extracellular space,0.009999999776482582,1.0
+structural constituent of virion,0.009999999776482582,1.0
+viral release from host cell,0.009999999776482582,1.0
+host cell endosome membrane,0.009999999776482582,0.950276255607605
+mRNA 5'-cap (guanine-N7-)-methyltransferase activity,0.009999999776482582,1.0
+immune response,0.009999999776482582,1.0
+viral capsid assembly,0.009999999776482582,1.0
+DNA helicase activity,0.009999999776482582,1.0
+host cell perinuclear region of cytoplasm,0.029999999329447746,1.0
+symbiont-mediated activation of host autophagy,0.019999999552965164,1.0
+viral protein processing,0.009999999776482582,1.0
+host cell cytoplasmic vesicle membrane,0.009999999776482582,1.0
+DNA-directed DNA polymerase activity,0.05999999865889549,1.0
+cysteine-type peptidase activity,0.009999999776482582,1.0
+DNA-directed RNA polymerase activity,0.8299999833106995,0.9841269850730896
+ribonucleoside triphosphate phosphatase activity,0.019999999552965164,1.0
+symbiont-mediated suppression of host apoptosis,0.009999999776482582,1.0
+dUTP diphosphatase activity,0.009999999776482582,1.0
+helical viral capsid,0.009999999776482582,1.0
+protein serine/threonine kinase activity,0.009999999776482582,1.0
+symbiont-mediated suppression of host cytoplasmic pattern recognition receptor signaling pathway via inhibition of IRF3 activity,0.009999999776482582,1.0
+virion assembly,0.019999999552965164,1.0
+plasma membrane,0.009999999776482582,1.0

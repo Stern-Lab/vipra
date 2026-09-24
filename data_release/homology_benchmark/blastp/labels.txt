@@ -1,0 +1,89 @@
+membrane
+host cell nucleus
+DNA binding
+host cell cytoplasm
+viral envelope
+symbiont entry into host cell
+virion membrane
+ATP binding
+zinc ion binding
+RNA binding
+DNA replication
+structural molecule activity
+DNA-templated transcription
+viral capsid
+virion component
+virion attachment to host cell
+host cell
+viral tegument
+host cell plasma membrane
+host cell Golgi apparatus
+symbiont-mediated suppression of host type I interferon-mediated signaling pathway
+symbiont-mediated suppression of host innate immune response
+metal ion binding
+host cell membrane
+proteolysis
+hydrolase activity
+viral penetration into host nucleus
+RNA-directed RNA polymerase activity
+DNA-binding transcription factor activity
+nucleotide binding
+regulation of DNA-templated transcription
+viral nucleocapsid
+viral DNA genome replication
+symbiont-mediated perturbation of host ubiquitin-like protein modification
+endonuclease activity
+host cell endoplasmic reticulum membrane
+host cell Golgi membrane
+RNA helicase activity
+fusion of virus membrane with host plasma membrane
+host cell endosome
+viral RNA genome replication
+T=1 icosahedral viral capsid
+helicase activity
+viral process
+viral genome replication
+symbiont-mediated perturbation of host apoptosis
+symbiont-mediated perturbation of host cell cycle G1/S transition checkpoint
+endocytosis involved in viral entry into host cell
+cysteine-type endopeptidase activity
+microtubule-dependent intracellular transport of viral material towards nucleus
+ATP hydrolysis activity
+regulation of DNA replication
+viral translational frameshifting
+fusion of virus membrane with host endosome membrane
+host cell nucleolus
+ribonucleoprotein complex
+extracellular region
+nucleotidyltransferase activity
+protein domain specific binding
+monoatomic ion transmembrane transport
+symbiont-mediated suppression of host gene expression
+identical protein binding
+channel activity
+serine-type endopeptidase activity
+viral DNA genome packaging
+chromosome organization
+extracellular space
+structural constituent of virion
+viral release from host cell
+host cell endosome membrane
+mRNA 5'-cap (guanine-N7-)-methyltransferase activity
+immune response
+viral capsid assembly
+DNA helicase activity
+host cell perinuclear region of cytoplasm
+symbiont-mediated activation of host autophagy
+viral protein processing
+host cell cytoplasmic vesicle membrane
+DNA-directed DNA polymerase activity
+cysteine-type peptidase activity
+DNA-directed RNA polymerase activity
+ribonucleoside triphosphate phosphatase activity
+symbiont-mediated suppression of host apoptosis
+dUTP diphosphatase activity
+helical viral capsid
+protein serine/threonine kinase activity
+symbiont-mediated suppression of host cytoplasmic pattern recognition receptor signaling pathway via inhibition of IRF3 activity
+virion assembly
+plasma membrane

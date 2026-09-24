@@ -1,0 +1,10 @@
+{
+  "macro_f1": 0.011235955056179775,
+  "micro_f1": 0.6666666666666666,
+  "weighted_f1": 0.5,
+  "samples_f1": 0.6666666666666666,
+  "macro_ap": 0.02247191011235955,
+  "micro_ap": 0.625,
+  "n_labeled_eval": 1,
+  "n_unlabeled_prediction_only": 3
+}

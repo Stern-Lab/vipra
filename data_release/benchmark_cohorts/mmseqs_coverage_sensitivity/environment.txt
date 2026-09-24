@@ -1,0 +1,9 @@
+Repository commit at analysis start: 6a9f79bdf31d95a7666956317c14389b7d07e01e
+MMseqs2: 18.8cc5c
+Python: 3.11.6
+pandas: 2.3.3
+numpy: 2.3.3
+Representative search sensitivity: 7.5
+Representative search E-value: 0.001
+Representative search max-seqs: 1000000
+Coverage definition: min(query coverage, target coverage), matching --cov-mode 0
