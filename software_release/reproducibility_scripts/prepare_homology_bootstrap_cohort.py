@@ -10,11 +10,10 @@ import pandas as pd
 
 
 RELEASE_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_METADATA = (
-    RELEASE_ROOT
-    / "data_release/benchmark_cohorts/mmseqs_unsliced_clusters/id0.5/"
-    "vertebrate_cluster_summary_go_terms_similarity_split_cv.tsv.gz"
-)
+# The paper's folds. The id0.5 split table under mmseqs_unsliced_clusters is a
+# different, larger run (9,263 clusters) whose folds do not match the released
+# predictions; it must not be used here.
+DEFAULT_METADATA = RELEASE_ROOT / "data_release/benchmark_cohorts/matched_cluster_summary.tsv.gz"
 LEARNED_ROOT = RELEASE_ROOT / "data_release/learned_benchmark_predictions"
 LEARNED_RUNS = [
     LEARNED_ROOT / "esm2_mlp_h256_l2_e500_es0",

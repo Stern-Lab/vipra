@@ -36,11 +36,15 @@ def macro_ap_by_seed_fold(y_true: np.ndarray, scores: np.ndarray, folds: np.ndar
     values = []
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message="No positive class found")
+        warnings.filterwarnings("ignore", message="Mean of empty slice")
         for seed_scores in scores:
             for fold in range(5):
                 index = folds == fold
-                values.append(average_precision_score(y_true[index], seed_scores[index], average=None))
-    return float(np.mean(values))
+                # folds with no positive example for a term are skipped, not scored 0
+                has_positive = y_true[index].sum(axis=0) > 0
+                fold_ap = average_precision_score(y_true[index], seed_scores[index], average=None)
+                values.append(np.where(has_positive, fold_ap, np.nan))
+        return float(np.nanmean(values))
 
 
 def permuted_deltas(

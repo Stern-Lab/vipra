@@ -26,18 +26,18 @@ from sklearn.metrics import average_precision_score
 RELEASE_ROOT = Path(__file__).resolve().parents[2]
 LEARNED_ROOT = RELEASE_ROOT / "data_release/learned_benchmark_predictions"
 HOMOLOGY_ROOT = RELEASE_ROOT / "data_release/homology_benchmark"
-CATEGORY_TABLE = RELEASE_ROOT / "data_release/function_level_analysis/per_label_by_run.tsv"
+# Term -> class map. The allowlist carries the same assignment as the analysis grid.
+CATEGORY_TABLE = RELEASE_ROOT / "data_release/benchmark_cohorts/go_terms_above_0.5_percent_in_both_FINAL.tsv"
 OUT_DIR = RELEASE_ROOT / "outputs/homology_bootstrap"
 
-CATEGORY_ORDER = [
-    "Binding & molecular interaction",
-    "Entry, assembly & release",
-    "Gene expression & regulation",
-    "Genome processing & enzymatic activity",
-    "Host cell localization",
-    "Immune modulation",
-    "Viral structure",
-]
+def _category_order() -> list[str]:
+    """The paper's eight classes, read from the allowlist so the two cannot drift."""
+    t = pd.read_csv(CATEGORY_TABLE, sep="\t",
+                    usecols=["category", "include_in_category_analysis"])
+    return sorted(t.loc[t["include_in_category_analysis"], "category"].dropna().unique())
+
+
+CATEGORY_ORDER = _category_order()
 
 LEARNED_RUNS = {
     "ESM2": LEARNED_ROOT / "esm2_mlp_h256_l2_e500_es0",
@@ -150,13 +150,22 @@ def align_predictions(raw: dict[str, Predictions]) -> tuple[np.ndarray, np.ndarr
 
 
 def load_categories(labels: list[str]) -> dict[str, np.ndarray]:
-    table = pd.read_csv(CATEGORY_TABLE, sep="\t", usecols=["label", "category"]).drop_duplicates()
-    mapping = dict(zip(table["label"].astype(str), table["category"].astype(str)))
-    missing = [label for label in labels if label not in mapping]
+    table = pd.read_csv(
+        CATEGORY_TABLE, sep="\t",
+        usecols=["go_term", "category", "include_in_category_analysis"],
+    )
+    excluded = set(table.loc[~table["include_in_category_analysis"], "go_term"].astype(str))
+    table = table.loc[table["include_in_category_analysis"]].drop_duplicates()
+    mapping = dict(zip(table["go_term"].astype(str), table["category"].astype(str)))
+    missing = [l for l in labels if l not in mapping and l not in excluded]
     if missing:
         raise ValueError(f"Missing category assignments for: {missing}")
+    dropped = sorted(l for l in labels if l in excluded)
+    if dropped:
+        print(f"Class summaries exclude {len(dropped)} umbrella term(s): {', '.join(dropped)}")
     return {
-        category: np.array([i for i, label in enumerate(labels) if mapping[label] == category])
+        category: np.array([i for i, label in enumerate(labels)
+                            if mapping.get(label) == category], dtype=int)
         for category in CATEGORY_ORDER
     }
 
@@ -175,24 +184,30 @@ def metric_rows(
         for seed_score in scores[method]:
             for fold in range(5):
                 fold_indices = indices[folds[indices] == fold]
+                # A fold with no positive example for a term carries no information
+                # about that term; it is skipped, not scored 0. This is the paper's
+                # convention. Averaging a 0 in instead shifts macro AP by about 0.011.
+                has_positive = y_true[fold_indices].sum(axis=0) > 0
                 with warnings.catch_warnings():
                     warnings.filterwarnings("ignore", message="No positive class found")
-                    seed_fold_ap.append(
-                        average_precision_score(
-                            y_true[fold_indices], seed_score[fold_indices], average=None
-                        )
+                    fold_ap = average_precision_score(
+                        y_true[fold_indices], seed_score[fold_indices], average=None
                     )
-        per_label = np.mean(seed_fold_ap, axis=0)
-        rows.append({"bootstrap": bootstrap, "method": method, "category": "Overall", "macro_ap": float(np.mean(per_label))})
-        for category, columns in category_indices.items():
-            rows.append(
-                {
-                    "bootstrap": bootstrap,
-                    "method": method,
-                    "category": category,
-                    "macro_ap": float(np.mean(per_label[columns])),
-                }
-            )
+                seed_fold_ap.append(np.where(has_positive, fold_ap, np.nan))
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", message="Mean of empty slice")
+            per_label = np.nanmean(seed_fold_ap, axis=0)
+            rows.append({"bootstrap": bootstrap, "method": method, "category": "Overall",
+                         "macro_ap": float(np.nanmean(per_label))})
+            for category, columns in category_indices.items():
+                rows.append(
+                    {
+                        "bootstrap": bootstrap,
+                        "method": method,
+                        "category": category,
+                        "macro_ap": float(np.nanmean(per_label[columns])),
+                    }
+                )
     return rows
 
 
