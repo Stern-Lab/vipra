@@ -1,0 +1,89 @@
+scenario	method	category	before	after
+family	BLASTP	1. Virion structure	0.2776	0.2898
+family	BLASTP	2. Entry & trafficking	0.1887	0.1895
+family	BLASTP	3. Assembly & release	0.7152	0.7152
+family	BLASTP	4. Genome replication & viral enzymes	0.4398	0.4634
+family	BLASTP	5. Transcription & gene regulation	0.2793	0.2800
+family	BLASTP	6. Membrane association & subcellular localization	0.2711	0.2713
+family	BLASTP	7. Host subversion & immune antagonism	0.1719	0.1721
+family	BLASTP	8. Molecular binding	0.3960	0.3974
+family	ESM2	1. Virion structure	0.4720	0.5123
+family	ESM2	2. Entry & trafficking	0.4724	0.4792
+family	ESM2	3. Assembly & release	0.6231	0.6231
+family	ESM2	4. Genome replication & viral enzymes	0.5126	0.5464
+family	ESM2	5. Transcription & gene regulation	0.3762	0.3990
+family	ESM2	6. Membrane association & subcellular localization	0.3433	0.3439
+family	ESM2	7. Host subversion & immune antagonism	0.2181	0.2183
+family	ESM2	8. Molecular binding	0.5211	0.5226
+family	ESMFold	1. Virion structure	0.4846	0.5251
+family	ESMFold	2. Entry & trafficking	0.4553	0.4626
+family	ESMFold	3. Assembly & release	0.6466	0.6466
+family	ESMFold	4. Genome replication & viral enzymes	0.5049	0.5386
+family	ESMFold	5. Transcription & gene regulation	0.3940	0.4350
+family	ESMFold	6. Membrane association & subcellular localization	0.3490	0.3498
+family	ESMFold	7. Host subversion & immune antagonism	0.2128	0.2130
+family	ESMFold	8. Molecular binding	0.5241	0.5290
+family	HHsearch	1. Virion structure	0.2613	0.2724
+family	HHsearch	2. Entry & trafficking	0.1856	0.1864
+family	HHsearch	3. Assembly & release	0.7155	0.7155
+family	HHsearch	4. Genome replication & viral enzymes	0.4381	0.4580
+family	HHsearch	5. Transcription & gene regulation	0.2794	0.2802
+family	HHsearch	6. Membrane association & subcellular localization	0.2734	0.2736
+family	HHsearch	7. Host subversion & immune antagonism	0.1698	0.1699
+family	HHsearch	8. Molecular binding	0.3992	0.4006
+family	OpenFold	1. Virion structure	0.4888	0.5307
+family	OpenFold	2. Entry & trafficking	0.4646	0.4708
+family	OpenFold	3. Assembly & release	0.6432	0.6432
+family	OpenFold	4. Genome replication & viral enzymes	0.5217	0.5584
+family	OpenFold	5. Transcription & gene regulation	0.3737	0.3984
+family	OpenFold	6. Membrane association & subcellular localization	0.3690	0.3736
+family	OpenFold	7. Host subversion & immune antagonism	0.2264	0.2267
+family	OpenFold	8. Molecular binding	0.5305	0.5328
+similarity	BLASTP	1. Virion structure	0.8051	0.8051
+similarity	BLASTP	2. Entry & trafficking	0.7191	0.7191
+similarity	BLASTP	3. Assembly & release	0.8492	0.8492
+similarity	BLASTP	4. Genome replication & viral enzymes	0.7400	0.7662
+similarity	BLASTP	5. Transcription & gene regulation	0.8302	0.8302
+similarity	BLASTP	6. Membrane association & subcellular localization	0.4959	0.5138
+similarity	BLASTP	7. Host subversion & immune antagonism	0.4446	0.4539
+similarity	BLASTP	8. Molecular binding	0.7340	0.7340
+similarity	ESM2	1. Virion structure	0.8180	0.8180
+similarity	ESM2	2. Entry & trafficking	0.8253	0.8253
+similarity	ESM2	3. Assembly & release	0.7697	0.7697
+similarity	ESM2	4. Genome replication & viral enzymes	0.7869	0.8160
+similarity	ESM2	5. Transcription & gene regulation	0.8383	0.8383
+similarity	ESM2	6. Membrane association & subcellular localization	0.5669	0.5748
+similarity	ESM2	7. Host subversion & immune antagonism	0.6610	0.6818
+similarity	ESM2	8. Molecular binding	0.8451	0.8451
+similarity	ESMFold	1. Virion structure	0.8294	0.8294
+similarity	ESMFold	2. Entry & trafficking	0.8334	0.8334
+similarity	ESMFold	3. Assembly & release	0.7839	0.7839
+similarity	ESMFold	4. Genome replication & viral enzymes	0.7929	0.8228
+similarity	ESMFold	5. Transcription & gene regulation	0.8584	0.8584
+similarity	ESMFold	6. Membrane association & subcellular localization	0.5697	0.5775
+similarity	ESMFold	7. Host subversion & immune antagonism	0.6542	0.6677
+similarity	ESMFold	8. Molecular binding	0.8483	0.8483
+similarity	HHsearch	1. Virion structure	0.8005	0.8005
+similarity	HHsearch	2. Entry & trafficking	0.7128	0.7128
+similarity	HHsearch	3. Assembly & release	0.8500	0.8500
+similarity	HHsearch	4. Genome replication & viral enzymes	0.7469	0.7724
+similarity	HHsearch	5. Transcription & gene regulation	0.8493	0.8493
+similarity	HHsearch	6. Membrane association & subcellular localization	0.5042	0.5218
+similarity	HHsearch	7. Host subversion & immune antagonism	0.4466	0.4552
+similarity	HHsearch	8. Molecular binding	0.7316	0.7316
+similarity	OpenFold	1. Virion structure	0.8422	0.8422
+similarity	OpenFold	2. Entry & trafficking	0.8238	0.8238
+similarity	OpenFold	3. Assembly & release	0.7909	0.7909
+similarity	OpenFold	4. Genome replication & viral enzymes	0.7927	0.8216
+similarity	OpenFold	5. Transcription & gene regulation	0.8420	0.8420
+similarity	OpenFold	6. Membrane association & subcellular localization	0.5921	0.5977
+similarity	OpenFold	7. Host subversion & immune antagonism	0.6784	0.6985
+similarity	OpenFold	8. Molecular binding	0.8593	0.8593
+similarity	ProtT5	1. Virion structure	0.8346	0.8346
+similarity	ProtT5	2. Entry & trafficking	0.8031	0.8031
+similarity	ProtT5	3. Assembly & release	0.7958	0.7958
+similarity	ProtT5	4. Genome replication & viral enzymes	0.7950	0.8234
+similarity	ProtT5	5. Transcription & gene regulation	0.8413	0.8413
+similarity	ProtT5	6. Membrane association & subcellular localization	0.5638	0.5748
+similarity	ProtT5	7. Host subversion & immune antagonism	0.6244	0.6319
+similarity	ProtT5	8. Molecular binding	0.8348	0.8348
