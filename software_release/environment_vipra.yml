@@ -21,6 +21,7 @@ dependencies:
   - fastparquet
   - matplotlib
   - seaborn
+  - statsmodels
   - biopython
   - lightgbm
   - pip
