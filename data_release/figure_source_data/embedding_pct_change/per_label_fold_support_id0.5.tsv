@@ -1,0 +1,90 @@
+label	0	1	2	3	4
+ATP binding	136	138	128	135	121
+ATP hydrolysis activity	50	36	19	12	20
+DNA binding	289	288	288	299	296
+DNA helicase activity	47	29	10	6	13
+DNA replication	156	144	148	146	150
+DNA-binding transcription factor activity	71	72	72	72	72
+DNA-directed DNA polymerase activity	11	12	13	14	3
+DNA-directed RNA polymerase activity	20	11	10	24	19
+DNA-templated transcription	108	107	108	120	115
+RNA binding	123	124	116	126	122
+RNA helicase activity	16	16	15	33	8
+RNA-directed RNA polymerase activity	10	8	7	12	10
+T=1 icosahedral viral capsid	48	47	48	48	48
+channel activity	0	4	7	8	7
+chromosome organization	30	20	13	23	20
+cysteine-type endopeptidase activity	0	0	1	11	2
+cysteine-type peptidase activity	1	0	0	6	1
+dUTP diphosphatase activity	6	3	8	1	5
+endocytosis involved in viral entry into host cell	38	40	32	34	22
+endonuclease activity	43	37	50	52	54
+extracellular region	15	31	17	19	17
+extracellular space	10	10	7	9	12
+fusion of virus membrane with host endosome membrane	8	9	40	20	3
+fusion of virus membrane with host plasma membrane	51	53	50	48	44
+helical viral capsid	24	19	14	16	14
+helicase activity	45	45	41	39	47
+host cell	107	110	111	111	111
+host cell Golgi apparatus	102	105	101	105	107
+host cell Golgi membrane	44	46	50	46	46
+host cell cytoplasm	262	266	269	259	261
+host cell cytoplasmic vesicle membrane	1	1	0	1	0
+host cell endoplasmic reticulum membrane	38	40	47	38	37
+host cell endosome	46	50	50	50	50
+host cell endosome membrane	16	27	18	32	16
+host cell membrane	76	72	75	84	87
+host cell nucleolus	24	49	19	22	19
+host cell nucleus	583	569	560	572	576
+host cell perinuclear region of cytoplasm	13	3	8	5	3
+host cell plasma membrane	104	108	105	106	109
+hydrolase activity	60	70	61	61	66
+identical protein binding	25	16	30	27	29
+immune response	18	12	12	15	11
+mRNA 5'-cap (guanine-N7-)-methyltransferase activity	7	2	1	2	3
+membrane	691	701	698	705	701
+metal ion binding	84	84	83	83	88
+microtubule-dependent intracellular transport of viral material towards nucleus	42	24	44	43	31
+monoatomic ion transmembrane transport	0	3	6	8	15
+nucleotide binding	59	61	60	53	67
+nucleotidyltransferase activity	20	19	23	45	40
+plasma membrane	11	10	8	5	15
+protein domain specific binding	20	46	24	31	26
+protein serine/threonine kinase activity	14	18	18	18	17
+proteolysis	21	21	27	40	25
+regulation of DNA replication	36	35	35	36	36
+regulation of DNA-templated transcription	71	70	68	71	71
+ribonucleoprotein complex	38	32	21	27	24
+ribonucleoside triphosphate phosphatase activity	2	5	6	0	5
+serine-type endopeptidase activity	12	13	16	13	17
+structural constituent of virion	15	27	25	28	12
+structural molecule activity	124	134	117	140	119
+symbiont entry into host cell	158	166	174	173	160
+symbiont-mediated activation of host autophagy	0	0	2	3	4
+symbiont-mediated perturbation of host apoptosis	44	44	44	44	43
+symbiont-mediated perturbation of host cell cycle G1/S transition checkpoint	41	41	40	41	40
+symbiont-mediated perturbation of host ubiquitin-like protein modification	41	34	37	47	42
+symbiont-mediated suppression of host apoptosis	6	9	11	9	11
+symbiont-mediated suppression of host cytoplasmic pattern recognition receptor signaling pathway via inhibition of IRF3 activity	8	2	4	9	24
+symbiont-mediated suppression of host gene expression	16	24	37	13	14
+symbiont-mediated suppression of host innate immune response	97	95	95	97	86
+symbiont-mediated suppression of host type I interferon-mediated signaling pathway	90	90	101	100	94
+viral DNA genome packaging	15	14	16	19	17
+viral DNA genome replication	53	50	50	50	49
+viral RNA genome replication	7	5	3	10	1
+viral capsid	131	131	132	130	127
+viral capsid assembly	20	22	17	17	27
+viral envelope	212	215	211	209	198
+viral genome replication	34	35	31	38	45
+viral nucleocapsid	54	55	58	59	56
+viral penetration into host nucleus	73	77	77	76	77
+viral process	45	45	45	43	44
+viral protein processing	0	1	4	11	4
+viral release from host cell	25	19	27	15	30
+viral tegument	102	96	98	99	89
+viral translational frameshifting	5	7	6	18	25
+virion assembly	13	16	16	16	7
+virion attachment to host cell	80	91	95	95	74
+virion component	111	118	108	109	116
+virion membrane	174	181	180	174	163
+zinc ion binding	147	141	141	154	154

@@ -1,0 +1,25 @@
+category	comparison	method_a	method_b	n_paired_seeds	mean_delta_percentage_points	median_delta_percentage_points	p_two_sided_exact_wilcoxon	q_holm_all_24	q_holm_within_comparison	significance
+1. Virion structure	esmfold_vs_esm2	ESMFold	ESM2	10	1.7172912582131072	1.7388838345303137	0.001953125	0.046875	0.015625	*
+1. Virion structure	openfold_vs_esm2	OpenFold	ESM2	10	1.7534914968878	1.7350424378093754	0.001953125	0.046875	0.015625	*
+1. Virion structure	openfold_vs_esmfold	OpenFold	ESMFold	10	0.03620023867469291	0.033314791141703104	0.130859375	0.392578125	0.392578125	ns
+2. Entry & trafficking	esmfold_vs_esm2	ESMFold	ESM2	10	0.6909538753823496	0.6856222077640917	0.001953125	0.046875	0.015625	*
+2. Entry & trafficking	openfold_vs_esm2	OpenFold	ESM2	10	0.42715703056711574	0.4629813057128729	0.001953125	0.046875	0.015625	*
+2. Entry & trafficking	openfold_vs_esmfold	OpenFold	ESMFold	10	-0.2637968448152339	-0.24754103566284602	0.001953125	0.046875	0.015625	*
+3. Assembly & release	esmfold_vs_esm2	ESMFold	ESM2	10	2.5138777173306304	2.4610963465070745	0.001953125	0.046875	0.015625	*
+3. Assembly & release	openfold_vs_esm2	OpenFold	ESM2	10	2.4672688689089677	2.4746078235863167	0.001953125	0.046875	0.015625	*
+3. Assembly & release	openfold_vs_esmfold	OpenFold	ESMFold	10	-0.04660884842166313	0.008846157947339783	0.556640625	0.556640625	0.556640625	ns
+4. Genome replication & viral enzymes	esmfold_vs_esm2	ESMFold	ESM2	10	0.648859913171087	0.6478667013236517	0.001953125	0.046875	0.015625	*
+4. Genome replication & viral enzymes	openfold_vs_esm2	OpenFold	ESM2	10	0.6228349753017404	0.6121858545239056	0.001953125	0.046875	0.015625	*
+4. Genome replication & viral enzymes	openfold_vs_esmfold	OpenFold	ESMFold	10	-0.026024937869346676	-0.02753531618605587	0.16015625	0.392578125	0.392578125	ns
+5. Transcription & gene regulation	esmfold_vs_esm2	ESMFold	ESM2	10	0.5499844750616889	0.5811058426813509	0.001953125	0.046875	0.015625	*
+5. Transcription & gene regulation	openfold_vs_esm2	OpenFold	ESM2	10	0.31409140523383616	0.30918339771606185	0.001953125	0.046875	0.015625	*
+5. Transcription & gene regulation	openfold_vs_esmfold	OpenFold	ESMFold	10	-0.23589306982785274	-0.2486020569836156	0.001953125	0.046875	0.015625	*
+6. Membrane association & subcellular localization	esmfold_vs_esm2	ESMFold	ESM2	10	0.8096142101543237	0.817030748582237	0.001953125	0.046875	0.015625	*
+6. Membrane association & subcellular localization	openfold_vs_esm2	OpenFold	ESM2	10	1.235481099125457	1.2372775901277278	0.001953125	0.046875	0.015625	*
+6. Membrane association & subcellular localization	openfold_vs_esmfold	OpenFold	ESMFold	10	0.4258668889711337	0.4230152796749653	0.001953125	0.046875	0.015625	*
+7. Host subversion & immune antagonism	esmfold_vs_esm2	ESMFold	ESM2	10	0.500275691156371	0.5036334919799712	0.001953125	0.046875	0.015625	*
+7. Host subversion & immune antagonism	openfold_vs_esm2	OpenFold	ESM2	10	1.2729796799648163	1.2692621583527797	0.001953125	0.046875	0.015625	*
+7. Host subversion & immune antagonism	openfold_vs_esmfold	OpenFold	ESMFold	10	0.7727039888084453	0.7820668561438815	0.001953125	0.046875	0.015625	*
+8. Molecular binding	esmfold_vs_esm2	ESMFold	ESM2	10	0.6327942731818426	0.6478806072801158	0.001953125	0.046875	0.015625	*
+8. Molecular binding	openfold_vs_esm2	OpenFold	ESM2	10	0.7493091653808959	0.7462768789324392	0.001953125	0.046875	0.015625	*
+8. Molecular binding	openfold_vs_esmfold	OpenFold	ESMFold	10	0.11651489219905331	0.12612369384045197	0.001953125	0.046875	0.015625	*

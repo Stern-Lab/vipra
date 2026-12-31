@@ -1,0 +1,17 @@
+dataset	embedding	model	config	label_allowlist_tag	base_config	use_protein_properties	use_taxonomy_features	category	macro_ap_mean	macro_ap_std	n_seeds	labels
+id0.3	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	1. Virion structure	0.6872906201644519	0.004350706490269068	10	11
+id0.3	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	2. Entry & trafficking	0.5988498949367512	0.010236093251370277	10	7
+id0.3	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	3. Assembly & release	0.41942490666165966	0.0062159210666413445	10	4
+id0.3	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	4. Genome replication & viral enzymes	0.5051130834293136	0.006352704261050775	10	23
+id0.3	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	5. Transcription & gene regulation	0.5676735193132718	0.011593030834056597	10	6
+id0.3	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	6. Membrane association & subcellular localization	0.45463632214813166	0.005139788616632414	10	18
+id0.3	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	7. Host subversion & immune antagonism	0.46398583242459457	0.009809008661662892	10	10
+id0.3	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	8. Molecular binding	0.6541459402162811	0.005649060410243517	10	8
+id0.5	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	1. Virion structure	0.8422147555889758	0.0027708135464290574	10	11
+id0.5	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	2. Entry & trafficking	0.8237836895143579	0.004814325714596965	10	7
+id0.5	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	3. Assembly & release	0.7908943535963078	0.005813800356037159	10	4
+id0.5	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	4. Genome replication & viral enzymes	0.7926611545996487	0.002514512991089636	10	23
+id0.5	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	5. Transcription & gene regulation	0.8420410035504041	0.006011231660922133	10	6
+id0.5	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	6. Membrane association & subcellular localization	0.5920652177763961	0.004124835065827085	10	18
+id0.5	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	7. Host subversion & immune antagonism	0.6783918565274778	0.005333902555441251	10	10
+id0.5	openfold	mlp	h256_l2_e200_es0	go_terms_above_0.5_percent_in_both	h256_l2_e200_es0	False	False	8. Molecular binding	0.8593120910332879	0.00297444323584211	10	8
