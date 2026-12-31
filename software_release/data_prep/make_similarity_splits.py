@@ -724,7 +724,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--label-col", default="go_names")
     parser.add_argument("--n-folds", type=int, default=5)
     # 0.5 matches the release's default --summary (id0.5). The id0.3 cohort was
-    # built with --min-seq-id 0.3; see submit_similarity_splits.sh.
+    # built by rerunning with --min-seq-id 0.3 against the id0.3 summary.
     parser.add_argument("--min-seq-id", type=float, default=0.5)
     parser.add_argument("--coverage", type=float, default=0.5)
     parser.add_argument("--cov-mode", type=int, default=0)

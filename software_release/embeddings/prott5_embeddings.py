@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Create mean-pooled ProtT5 protein embeddings in classifier-compatible HDF5.
 
-The normal mode embeds a zero-based FASTA slice.  ``--merge`` combines the
-independent HDF5 shards produced by a SLURM array without loading all vectors
-into memory.
+The normal mode embeds the zero-based FASTA slice given by ``--start`` and
+``--end``, so the input can be split across as many parallel runs as the
+available hardware allows.  ``--merge`` combines the resulting HDF5 shards
+without loading all vectors into memory.
 """
 
 from __future__ import annotations
