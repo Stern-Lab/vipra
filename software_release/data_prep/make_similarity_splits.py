@@ -186,11 +186,17 @@ def iter_cluster_members(tree_dir: Path, cluster_id: str) -> Iterator[tuple[str,
 def load_go_labels(go_terms_path: Path) -> set[str]:
     with open_text(go_terms_path) as handle:
         reader = csv.DictReader(handle, delimiter="\t")
-        if "label" not in (reader.fieldnames or []):
-            raise ValueError(f"Expected column 'label' in {go_terms_path}")
+        fields = reader.fieldnames or []
+        # The notebook expected a "label" column; every allowlist on disk calls
+        # it "go_term".
+        label_col = "label" if "label" in fields else "go_term"
+        if label_col not in fields:
+            raise ValueError(
+                f"Expected column 'go_term' or 'label' in {go_terms_path}"
+            )
         labels = set()
         for row in reader:
-            label = (row.get("label") or "").strip()
+            label = (row.get(label_col) or "").strip()
             if label:
                 labels.add(label)
     return labels
