@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Figure 2: UMAP landscape of ESM2 cluster embeddings, three label-focused panels.
+"""Figure 2: PCA landscape of ESM2 cluster embeddings, three label-focused panels.
 
 Requires the ESM2/ESMFold embedding archive, which is not part of the release.
 Generate it with software_release/embeddings/esmfold_embeddings.py (needs a GPU),
-or pass an existing copy as the first argument. Also needs umap-learn, which the
-release environment does not install: conda install -c conda-forge umap-learn
-(0.6.1 was used here). It is kept out of environment_vipra.yml because it pulls
-numba and llvmlite, which pin hard and can break the solve for that environment.
+or pass an existing copy as the first argument.
 
-Visually equivalent to the published figure, not identical to it: the UMAP layout
-depends on the umap-learn version, and the release cohort carries 80 clusters that
-the published run dropped for want of stored member sequences. Neither affects the
-8,487-cluster evaluation set used everywhere else.
+Writes the figure plus the PC coordinates and explained variance, so the numbers
+quoted in the caption can be checked without rerunning the projection.
+
+Near but not identical to the published figure. The release cohort carries 80
+annotated clusters that the published run dropped for want of stored member
+sequences, which moves PC1 from 15.148% to 15.152% (so the axis label reads 15.2%
+rather than 15.1%) and adds one cluster each to panels B and C (374 and 302
+against the published 373 and 301). Panel A and PC2 are unchanged. None of this
+touches the 8,487-cluster evaluation set used everywhere else.
 """
 from __future__ import annotations
 
@@ -21,7 +23,6 @@ import sys
 from pathlib import Path
 from textwrap import fill
 
-os.environ.setdefault("NUMBA_CACHE_DIR", "/tmp/numba_cache")
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib_cache")
 
 import matplotlib
@@ -29,16 +30,15 @@ import matplotlib
 matplotlib.use("Agg")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
-from figure_style import CATEGORY_COLORS, LEGEND_SIZE, apply_thesis_figure_style, display_category
+from figure_style import (CATEGORY_COLORS, LEGEND_SIZE, apply_thesis_figure_style,
+                          display_category)
 
 apply_thesis_figure_style()
 from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
-import seaborn as sns
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
-import umap
 
 
 HERE = Path(__file__).resolve().parent
@@ -113,42 +113,28 @@ def load_dataset() -> tuple[np.ndarray, pd.DataFrame]:
     return X.astype(np.float32, copy=False), metadata.reset_index(drop=True)
 
 
-def project_dataset(X: np.ndarray, metadata: pd.DataFrame) -> np.ndarray:
+def project_dataset(X: np.ndarray, metadata: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """PC1/PC2 fitted on the annotated clusters; unannotated clusters projected in."""
     annotated_mask = metadata["annotated"].to_numpy(dtype=bool)
     scaler = StandardScaler()
     X_annotated_scaled = scaler.fit_transform(X[annotated_mask])
-    # Match the original thesis visualization: UMAP is built from PC1 and PC2.
-    # Using all PCs needed for 90% variance produces many remote UMAP islands and
-    # visually compresses the main landscape, making this descriptive view much
-    # harder to read.
+
     pca = PCA(n_components=2, svd_solver="full", random_state=42)
-    X_annotated_pca = pca.fit_transform(X_annotated_scaled).astype(np.float32, copy=False)
+    annotated_pca = pca.fit_transform(X_annotated_scaled).astype(np.float32, copy=False)
+    unannotated_pca = pca.transform(
+        scaler.transform(X[~annotated_mask])
+    ).astype(np.float32, copy=False)
 
-    reducer = umap.UMAP(
-        n_components=2,
-        n_neighbors=30,
-        min_dist=0.1,
-        metric="euclidean",
-        random_state=42,
-        transform_seed=42,
-    )
-    annotated_z = reducer.fit_transform(X_annotated_pca)
-    unannotated_mask = ~annotated_mask
-    unannotated_pca = pca.transform(scaler.transform(X[unannotated_mask])).astype(
-        np.float32, copy=False
-    )
-    unannotated_z = reducer.transform(unannotated_pca)
-
-    z = np.empty((len(metadata), 2), dtype=np.float32)
-    z[annotated_mask] = annotated_z
-    z[unannotated_mask] = unannotated_z
-    return z
+    coords = np.empty((len(metadata), 2), dtype=np.float32)
+    coords[annotated_mask] = annotated_pca
+    coords[~annotated_mask] = unannotated_pca
+    return coords, pca.explained_variance_ratio_
 
 
-def clean_axis(ax: plt.Axes) -> None:
-    ax.set_xlabel("UMAP 1", fontsize=9.2)
-    ax.set_ylabel("UMAP 2", fontsize=9.2)
-    ax.tick_params(axis="both", which="both", length=0, labelbottom=False, labelleft=False)
+def clean_axis(ax: plt.Axes, xlabel: str, ylabel: str) -> None:
+    ax.set_xlabel(xlabel, fontsize=9.2)
+    ax.set_ylabel(ylabel, fontsize=9.2)
+    ax.tick_params(axis="both", labelsize=8, length=2.5, color="#888888")
     ax.grid(True, color="#D7D7D7", linewidth=0.65, alpha=0.7)
     ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False)
@@ -167,25 +153,27 @@ def add_panel_label(ax: plt.Axes, letter: str) -> None:
     )
 
 
-def plot_focus(
-    ax: plt.Axes,
-    z: np.ndarray,
-    metadata: pd.DataFrame,
-    label: str,
-    color: str,
-    letter: str,
-) -> None:
+def plot_focus(ax, coords, metadata, label, color, letter, *, xlabel, ylabel) -> None:
     annotated = metadata["annotated"].to_numpy(dtype=bool)
     focus = metadata["go_terms"].apply(lambda terms: label in terms).to_numpy(dtype=bool)
-    background = annotated & ~focus
-    ax.scatter(z[~annotated, 0], z[~annotated, 1], s=3.0, c=UNKNOWN_COLOR,
-               alpha=0.20, linewidths=0)
-    ax.scatter(z[background, 0], z[background, 1], s=3.0, c=ANNOTATED_COLOR,
-               alpha=0.11, linewidths=0)
-    ax.scatter(z[focus, 0], z[focus, 1], s=6.5, c=color,
-               alpha=0.82, linewidths=0)
-    clean_axis(ax)
+    ax.scatter(coords[annotated, 0], coords[annotated, 1], s=3.0,
+               c=ANNOTATED_COLOR, alpha=0.18, linewidths=0)
+    ax.scatter(coords[focus, 0], coords[focus, 1], s=6.5,
+               c=color, alpha=0.82, linewidths=0)
+    clean_axis(ax, xlabel, ylabel)
     add_panel_label(ax, letter)
+
+
+def set_shared_limits(axes, coords: np.ndarray) -> None:
+    x_padding, y_padding = 0.02, 0.18
+    x_span, y_span = np.ptp(coords[:, 0]), np.ptp(coords[:, 1])
+    xlim = (coords[:, 0].min() - x_padding * x_span,
+            coords[:, 0].max() + x_padding * x_span)
+    ylim = (coords[:, 1].min() - y_padding * y_span,
+            coords[:, 1].max() + y_padding * y_span)
+    for ax in axes:
+        ax.set_xlim(*xlim)
+        ax.set_ylim(*ylim)
 
 
 def main() -> None:
@@ -195,56 +183,63 @@ def main() -> None:
     if missing:
         raise ValueError(f"Missing curated category mapping for: {missing}")
     focus_categories = [term_to_category[label] for label in FOCUS_LABELS]
-    unknown_categories = [category for category in focus_categories if category not in CATEGORY_COLORS]
-    if unknown_categories:
-        raise ValueError(f"Mapped categories absent from shared palette: {unknown_categories}")
+    unknown = [c for c in focus_categories if c not in CATEGORY_COLORS]
+    if unknown:
+        raise ValueError(f"Mapped categories absent from shared palette: {unknown}")
 
     OUT_FIGS.mkdir(parents=True, exist_ok=True)
     OUT_TABLES.mkdir(parents=True, exist_ok=True)
     print(f"Embeddings: {EMBEDDINGS}", flush=True)
     print("Loading and projecting the 50% identity cohort", flush=True)
-    X, metadata50 = load_dataset()
-    z50 = project_dataset(X, metadata50)
+    X, metadata = load_dataset()
+    coords, variance = project_dataset(X, metadata)
+    n_annotated = int(metadata["annotated"].sum())
+    print(f"clusters: {len(metadata):,} ({n_annotated:,} annotated, "
+          f"{len(metadata) - n_annotated:,} unannotated)")
+    print(f"PC1 {variance[0] * 100:.1f}%, PC2 {variance[1] * 100:.1f}% of variance")
+
     pd.DataFrame({
-        "cluster_id": metadata50["cluster_id"],
-        "annotation_status": np.where(metadata50["annotated"], "annotated", "unknown"),
-        "UMAP1": z50[:, 0],
-        "UMAP2": z50[:, 1],
-    }).to_csv(OUT_TABLES / "figure2_embedding_coordinates.tsv.gz", sep="\t", index=False)
+        "cluster_id": metadata["cluster_id"],
+        "annotation_status": np.where(metadata["annotated"], "annotated", "unknown"),
+        "PC1": coords[:, 0],
+        "PC2": coords[:, 1],
+    }).to_csv(OUT_TABLES / "figure2_pca_coordinates.tsv.gz", sep="\t", index=False)
+    pd.DataFrame({
+        "PC": ["PC1", "PC2"],
+        "explained_variance_ratio": variance,
+        "explained_variance_percent": variance * 100.0,
+    }).to_csv(OUT_TABLES / "figure2_pca_explained_variance.tsv", sep="\t", index=False)
 
-    # A compact source canvas keeps legend text readable when LaTeX scales the
-    # three-panel figure to the thesis text width.
-    fig, axes = plt.subplots(1, 3, figsize=(10.0, 5.5), sharex=True, sharey=True)
-    fig._thesis_axis_label_size = 12.0
-    padding = 0.02
-    x_span, y_span = np.ptp(z50[:, 0]), np.ptp(z50[:, 1])
-    limits = (
-        (z50[:, 0].min() - padding * x_span, z50[:, 0].max() + padding * x_span),
-        (z50[:, 1].min() - padding * y_span, z50[:, 1].max() + padding * y_span),
-    )
+    fig, axes = plt.subplots(1, 3, figsize=(10.0, 6.45), sharex=True, sharey=True)
+    xlabel = f"PC1 ({variance[0] * 100:.1f}% variance)"
+    ylabel = f"PC2 ({variance[1] * 100:.1f}% variance)"
     for i, (ax, label, category) in enumerate(zip(axes, FOCUS_LABELS, focus_categories)):
-        plot_focus(ax, z50, metadata50, label, CATEGORY_COLORS[category], chr(ord("A") + i))
-        ax.set_xlim(*limits[0])
-        ax.set_ylim(*limits[1])
+        plot_focus(ax, coords, metadata, label, CATEGORY_COLORS[category],
+                   chr(ord("A") + i), xlabel=xlabel, ylabel=ylabel if i == 0 else "")
+    set_shared_limits(axes, coords[metadata["annotated"].to_numpy(dtype=bool)])
 
-    legend_handles = [
-        Line2D([], [], marker="o", linestyle="none", markersize=5, markerfacecolor=ANNOTATED_COLOR,
-               markeredgewidth=0, label="Annotated clusters"),
-        Line2D([], [], marker="o", linestyle="none", markersize=5, markerfacecolor=UNKNOWN_COLOR,
-               markeredgewidth=0, label="Unknown clusters (projected)"),
+    focus_counts = [
+        int(metadata["go_terms"].apply(lambda terms, lab=label: lab in terms).sum())
+        for label in FOCUS_LABELS
     ]
-    for letter, label, category in zip("ABC", FOCUS_LABELS, focus_categories):
-        legend_handles.append(Line2D(
+    handles = [Line2D([], [], marker="o", linestyle="none", markersize=5,
+                      markerfacecolor=ANNOTATED_COLOR, markeredgewidth=0,
+                      label="Other annotated clusters")]
+    for letter, label, category, n in zip("ABC", FOCUS_LABELS, focus_categories, focus_counts):
+        handles.append(Line2D(
             [], [], marker="o", linestyle="none", markersize=6,
             markerfacecolor=CATEGORY_COLORS[category], markeredgewidth=0,
-            label=f"{letter}: {fill(label, width=72)} ({display_category(category)})",
+            label=f"{letter}: {fill(label, width=72)} "
+                  f"({display_category(category)}; n={n:,})",
         ))
-    fig.legend(legend_handles, [h.get_label() for h in legend_handles], loc="lower center",
-               bbox_to_anchor=(0.5, 0.005), ncol=1, frameon=False, fontsize=LEGEND_SIZE,
+    fig.legend(handles, [h.get_label() for h in handles], loc="lower center",
+               bbox_to_anchor=(0.5, 0.055), ncol=1, frameon=False, fontsize=LEGEND_SIZE,
                handletextpad=0.55, labelspacing=0.65)
-    fig.subplots_adjust(left=0.035, right=0.995, bottom=0.52, top=0.98, wspace=0.08)
-    fig.savefig(OUT_FIGS / "figure2_embedding_landscape.png", dpi=400, bbox_inches="tight")
+    fig.subplots_adjust(left=0.088, right=0.995, bottom=0.23, top=0.955, wspace=0.12)
+    out = OUT_FIGS / "figure2_embedding_landscape.png"
+    fig.savefig(out, dpi=400, bbox_inches="tight")
     plt.close(fig)
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":

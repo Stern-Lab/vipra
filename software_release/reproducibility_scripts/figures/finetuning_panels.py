@@ -588,7 +588,7 @@ def main() -> None:
     delta_max = float((100.0 * (delta_summary["mean_delta"] + delta_summary["ci95_delta"])).max())
     delta_xlim = (min(-0.5, delta_min - 0.25), delta_max + 0.25)
 
-    summary_dir = RELEASE_ROOT / "outputs/tables" / f"supp_figure_s6_finetuning_{TAG}"
+    summary_dir = RELEASE_ROOT / "outputs/tables" / f"supp_figure_s5_finetuning_{TAG}"
     summary_dir.mkdir(parents=True, exist_ok=True)
     audit_df.to_csv(summary_dir / "run_completeness_audit.tsv", sep="\t", index=False)
     run_summary.to_csv(summary_dir / "run_summary.tsv", sep="\t", index=False)
@@ -641,12 +641,12 @@ def main() -> None:
         top=0.96,
     )
 
-    savefig(fig, f"supp_figure_s6_finetuning_{TAG}")
+    savefig(fig, f"supp_figure_s5_finetuning_{TAG}")
     plt.close(fig)
 
     print(run_summary)
     print(delta_summary)
-    print(OUT_DIR / f"supp_figure_s6_finetuning_{TAG}.png")
+    print(OUT_DIR / f"supp_figure_s5_finetuning_{TAG}.png")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Supplementary Figure S6: ESM2 fine-tuning, with and without OpenFold fusion.
+"""Supplementary Figure S5: ESM2 fine-tuning, with and without OpenFold fusion.
 
-Usage: make_supp_figure6_finetuning.py [after|before]
+Usage: make_supp_figure5_finetuning.py [after|before]
   after  (default) per-term AP averaged over folds with at least one positive; published
   before           empty folds scored AP = 0; reproduces the stored metrics_summary.json
 

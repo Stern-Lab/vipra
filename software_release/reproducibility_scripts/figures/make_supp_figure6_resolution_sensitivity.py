@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Supplementary Figure S7: overall and per-class AP at 30% versus 50% clustering identity.
+"""Supplementary Figure S6: overall and per-class AP at 30% versus 50% clustering identity.
 
-Usage: make_supp_figure7_resolution_sensitivity.py [after|before]
+Usage: make_supp_figure6_resolution_sensitivity.py [after|before]
   after  (default) per-term AP averaged over folds with at least one positive; published
   before           empty folds scored AP = 0; reproduces the superseded values
 """
@@ -110,7 +110,7 @@ def plot(overall: dict, cats: pd.DataFrame) -> Path:
     fig.subplots_adjust(left=0.34, right=0.97, top=0.97, bottom=0.08)
 
     OUT_FIGS.mkdir(parents=True, exist_ok=True)
-    path = OUT_FIGS / f"supp_figure_s7_resolution_sensitivity_{TAG}.png"
+    path = OUT_FIGS / f"supp_figure_s6_resolution_sensitivity_{TAG}.png"
     fig.savefig(path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     return path
@@ -145,7 +145,7 @@ def main() -> None:
     fig_path = plot(overall, cats)
 
     OUT_TABLES.mkdir(parents=True, exist_ok=True)
-    tab = OUT_TABLES / f"supp_figure_s7_resolution_sensitivity_values_{TAG}.tsv"
+    tab = OUT_TABLES / f"supp_figure_s6_resolution_sensitivity_values_{TAG}.tsv"
     pd.concat([
         pd.DataFrame([dict(dataset=d, category="OVERALL (89 terms)", macro_ap_mean=v)
                       for d, v in overall.items()]),
